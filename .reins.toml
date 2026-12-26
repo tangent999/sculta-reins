@@ -1,0 +1,26 @@
+# sculta-reins governance configuration (rust-rattle-reins L0-L3+)
+protected_file_prefix = "spec_"
+
+[levels]
+sculta-reins = "L1"
+sculta-parse = "L2"
+sculta-kernel = "L3"
+
+[l1]
+min_line_coverage = 85.0
+min_region_coverage = 80.0
+min_mutation_score = 80.0
+mutants_exclude_spec = true
+
+[l2]
+require_pub_fn_contracts = true
+min_contract_coverage = 100.0
+
+[l3]
+require_pub_fn_specs = true
+min_verified_coverage = 100.0
+forbid_trusted_in_non_spec = true
+check_api_safety = true
+allow_proved_indexing_arithmetic = true
+allow_proved_unsafe = false
+also_require_kani = false

@@ -1,0 +1,11 @@
+/Cargo.toml @maintainer
+/Cargo.lock @maintainer
+/clippy.toml @maintainer
+/.reins.toml @maintainer
+/reins.lock @maintainer
+/.github/ @maintainer
+/**/Cargo.toml @maintainer
+/**/spec_*.rs @maintainer
+/crates/reins-proved-ops/ @maintainer
+/crates/reins-contracts/ @maintainer
+/crates/reins-contracts-macros/ @maintainer

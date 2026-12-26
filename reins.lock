@@ -1,0 +1,121 @@
+# Managed by `cargo reins lock`. Protected by `.github/CODEOWNERS`.
+# AI agents MUST NOT modify this file without explicit human authorization.
+version = 3
+
+[files]
+".github/CODEOWNERS" = "sha256:fc1c0c9bfe907b59fd35fc1193d2863081fd1f041591971e37ebfbd85467bf13"
+".reins.toml" = "sha256:dbb4afb5ea03c04799b8bfe02369804f7d109ad3b4eec1b530fc33090f252ffc"
+"Cargo.toml" = "sha256:be578fa2f6979860ed2ce122e2fd443818b50a0a135ee3e19829523ef64226b0"
+"clippy.toml" = "sha256:b95f8d18594e9931f5ca501963915e70e28cc5dedd92177e742a2e7cd9f572b7"
+"crates/reins-contracts-macros/Cargo.toml" = "sha256:acdc8336550cca29c1a4a90f7675ce704306122deb7fea99e870662db1428cf4"
+"crates/reins-contracts-macros/src/lib.rs" = "sha256:ba49f12c95114e5135f9553ec7cc0e2faf9fe5e69753b613b66364cef419c47d"
+"crates/reins-contracts/Cargo.toml" = "sha256:9cae22a5dbe6fd1d2147aaba361f8deb0462b5fc05d3741c01de385eedbecb2b"
+"crates/reins-contracts/README.md" = "sha256:98ce2a9c8bfa290aa2a3b36e33433ce86b8fd3773b1fc72aa0b89e514b6cbdc8"
+"crates/reins-contracts/src/lib.rs" = "sha256:d3008b6a73b8314d29309ca64c2f5b2610959b3286d0601f142b5da084dbed51"
+"crates/reins-contracts/tests/contract_macros.rs" = "sha256:ca36abffa1ed76a6028f094bcf4d575cb0a3248e9d1b2d3da402a4a76c54504a"
+"crates/reins-proved-ops/Cargo.toml" = "sha256:72625e381a96c3f8c15ae14e3f7e7627d4cf2a02f428aaf920f6dab070b20e6e"
+"crates/reins-proved-ops/README.md" = "sha256:078871ce097d767d4e16585b0d260908afdfa059f5bb27c9ba8fb7eec12c6683"
+"crates/reins-proved-ops/src/lib.rs" = "sha256:afaee61d25a2ff281d19c94fa4efcf1ce08ad4b71067e05214865135bc316683"
+"crates/sculta-kernel/Cargo.toml" = "sha256:2e89f53c11c37e92caf419700b2467ea023c5133ebecb3380c75abd41617006f"
+"crates/sculta-kernel/src/spec_mesh.rs" = "sha256:de8105eb52bbcef8b760bc03c69fe6ef2b902e0b8aaff70a5bb6fe35a1c232ee"
+"crates/sculta-parse/Cargo.toml" = "sha256:2778392a0150376a47619445feb4385c331b8fa39891f1b6cbfd29908e053e98"
+"crates/sculta-parse/src/spec_parse.rs" = "sha256:f8743e29f10f67e045f4b1784f54698b3c42b6784a3ef1127656637d9635ac65"
+"src/spec_cli.rs" = "sha256:59bd6082afba93ef6cd798a9ad57f9788a644cdcff7e9a01e2eac7514c2bd46d"
+"tests/spec_cli_integration.rs" = "sha256:e8e979ee204d9dc3516bc4bf680c984713acc9b29e098bbaa81b520105e227d9"
+
+[tests]
+count = 14
+names = [
+    "reins-contracts::attribute_contracts_pass_on_valid_inputs",
+    "reins-contracts::ensures_catches_early_return_violation_in_debug",
+    "reins-contracts::ensures_catches_tail_return_violation_in_debug",
+    "reins-contracts::requires_catches_invalid_caller_in_debug",
+    "reins-proved-ops::tests::proved_buf_uninit_operations_are_exact",
+    "reins-proved-ops::tests::proved_ops_slice_array_vec_and_word_loads",
+    "sculta-parse::tests::convex_polygon_oracle_and_large_fast_path_agree",
+    "sculta-parse::tests::differential_budgets_clamps_and_horology_sizes",
+    "sculta-parse::tests::differential_positive_cone_pipe_torus",
+    "sculta-reins::all_eleven_core_commands_and_error_paths_work",
+    "sculta-reins::all_six_meridian_horology_commands_and_bug_fixes_work",
+    "sculta-reins::box_and_frustum_match_spec_corners_and_exact_obj_examples",
+    "sculta-reins::dragonbox_kernel_matches_rust_display_across_edge_and_trig_values",
+    "sculta-reins::kernel_verified_plan_and_emitter_reject_invalid_inputs_cleanly",
+]
+
+[kani]
+count = 13
+harnesses = [
+    "sculta-parse::proof_for_contract::check_vertex_budget::verify_check_vertex_budget",
+    "sculta-parse::proof_for_contract::checked_sweep_top_index::verify_checked_sweep_top_index",
+    "sculta-parse::proof_for_contract::clamp_segment_count::verify_clamp_segment_count",
+    "sculta-parse::proof_for_contract::validate_cone_radii::verify_validate_cone_radii",
+    "sculta-parse::proof_for_contract::validate_convex_polygon::verify_validate_convex_polygon",
+    "sculta-parse::proof_for_contract::validate_horology_dents::verify_validate_horology_dents",
+    "sculta-parse::proof_for_contract::validate_horology_grid_budget::verify_validate_horology_grid_budget",
+    "sculta-parse::proof_for_contract::validate_horology_size::verify_validate_horology_size",
+    "sculta-parse::proof_for_contract::validate_pipe_dims::verify_validate_pipe_dims",
+    "sculta-parse::proof_for_contract::validate_positive_dim::verify_validate_positive_dim",
+    "sculta-parse::proof_for_contract::validate_sweep_counts::verify_validate_sweep_counts",
+    "sculta-parse::proof_for_contract::validate_sweep_offsets::verify_validate_sweep_offsets",
+    "sculta-parse::proof_for_contract::validate_torus_dims::verify_validate_torus_dims",
+]
+
+[verus]
+count = 55
+items = [
+    "sculta-kernel::exec::VerifiedObjEmitter::append_closed_grid_faces",
+    "sculta-kernel::exec::VerifiedObjEmitter::append_group",
+    "sculta-kernel::exec::VerifiedObjEmitter::append_pole_vertex",
+    "sculta-kernel::exec::VerifiedObjEmitter::append_rail_faces",
+    "sculta-kernel::exec::VerifiedObjEmitter::append_ring_vertices_cached_z",
+    "sculta-kernel::exec::VerifiedObjEmitter::append_sweep_faces",
+    "sculta-kernel::exec::VerifiedObjEmitter::append_xyz_vertices",
+    "sculta-kernel::exec::VerifiedObjEmitter::as_slice",
+    "sculta-kernel::exec::VerifiedObjEmitter::into_vec",
+    "sculta-kernel::exec::VerifiedObjEmitter::is_empty",
+    "sculta-kernel::exec::VerifiedObjEmitter::len",
+    "sculta-kernel::exec::VerifiedObjEmitter::with_capacity",
+    "sculta-kernel::exec::VerifiedSpinPlan::emit_all_faces",
+    "sculta-kernel::exec::VerifiedSpinPlan::new",
+    "sculta-kernel::exec::VerifiedSpinPlan::ring_count",
+    "sculta-kernel::exec::VerifiedSpinPlan::total_vertices",
+    "sculta-kernel::exec::emit_box_batch_zero_check",
+    "sculta-kernel::exec::emit_solid_obj_zero_check",
+    "sculta-kernel::exec::format_f64_bits_obj",
+    "sculta-kernel::exec::format_usize_obj",
+    "sculta-kernel::proof::lemma_bridge_face_valid",
+    "sculta-kernel::proof::lemma_closed_grid_euler",
+    "sculta-kernel::proof::lemma_digits_200_from_upto",
+    "sculta-kernel::proof::lemma_digits_base100",
+    "sculta-kernel::proof::lemma_digits_len_pow10",
+    "sculta-kernel::proof::lemma_digits_two",
+    "sculta-kernel::proof::lemma_open_polar_euler",
+    "sculta-kernel::proof::lemma_regular_dragonbox_bounds",
+    "sculta-kernel::proof::lemma_ring_half_edge_twin",
+    "sculta-kernel::proof::lemma_shorter_dragonbox_bounds",
+    "sculta-kernel::proof::lemma_solid_faces_bytes_exact",
+    "sculta-kernel::proof::lemma_sweep_euler",
+    "sculta-kernel::proof::lemma_usize_digits_len_bound",
+    "sculta-kernel::spec::VerifiedObjEmitter::spec_bytes",
+    "sculta-kernel::spec::VerifiedSpinPlan::spec_n",
+    "sculta-kernel::spec::VerifiedSpinPlan::spec_rings",
+    "sculta-kernel::spec::VerifiedSpinPlan::spec_total_vertices",
+    "sculta-kernel::spec::VerifiedSpinPlan::wf",
+    "sculta-kernel::spec::spec_bridge_bytes",
+    "sculta-kernel::spec::spec_bridge_face_bytes",
+    "sculta-kernel::spec::spec_bridge_face_vertices",
+    "sculta-kernel::spec::spec_closed_grid_euler_chi",
+    "sculta-kernel::spec::spec_digits_200_ok_upto",
+    "sculta-kernel::spec::spec_face_valid",
+    "sculta-kernel::spec::spec_group_line",
+    "sculta-kernel::spec::spec_open_polar_euler_chi",
+    "sculta-kernel::spec::spec_quad_line",
+    "sculta-kernel::spec::spec_ring_half_edge_twin_matched",
+    "sculta-kernel::spec::spec_solid_faces_bytes",
+    "sculta-kernel::spec::spec_spin_vertex_count",
+    "sculta-kernel::spec::spec_sweep_bottom_fan",
+    "sculta-kernel::spec::spec_sweep_euler_chi",
+    "sculta-kernel::spec::spec_sweep_top_fan",
+    "sculta-kernel::spec::spec_tri_line",
+    "sculta-kernel::spec::spec_usize_digits",
+]
