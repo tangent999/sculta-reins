@@ -540,6 +540,9 @@ mod tests {
             (2.0, 2.0 - 1e-6, 1.0),
             (2.0, 1.0, 5e-7),
             (f64::NAN, 1.0, 1.0),
+            (2.0, f64::NAN, 1.0),
+            (2.0, 1.0, f64::NAN),
+            (2.0, 1.0, f64::INFINITY),
         ] {
             assert_eq!(
                 validate_pipe_dims(o, i, h),
@@ -550,9 +553,12 @@ mod tests {
             (8.0, 2.0),
             (1.0, 1.0),
             (1.0, 2.0),
+            (1e308, 9e307),
             (1e308, 1e308),
             (1e20, 1.0),
             (f64::NAN, 1.0),
+            (8.0, f64::NAN),
+            (8.0, f64::INFINITY),
         ] {
             assert_eq!(
                 validate_torus_dims(maj, min),
@@ -565,8 +571,11 @@ mod tests {
     fn differential_budgets_clamps_and_horology_sizes() {
         for &(rings, n) in &[
             (0, 0),
+            (1, 3),
             (2, 2),
             (2, 3),
+            (3, 2),
+            (3, 1),
             (4096, 4096),
             (2048, 4096),
             (usize::MAX, 3),
@@ -580,6 +589,9 @@ mod tests {
                 spec_validate_horology_grid_budget(rings, n)
             );
         }
+        assert!(validate_horology_grid_budget(3, 2));
+        assert!(!validate_horology_grid_budget(2, 2));
+        assert!(!validate_horology_grid_budget(3, 1));
         assert_eq!(
             clamp_segment_count(0, 3, false),
             spec_clamp_segment_count(0, 3, false)
@@ -600,6 +612,7 @@ mod tests {
         assert_eq!(validate_sweep_counts(4, 6), None);
         assert_eq!(validate_sweep_counts(6, 3), None);
         assert_eq!(validate_sweep_counts(8192, 6147), None); // exceeds budget (2049 * 4096 > 8388608)
+        assert_eq!(validate_sweep_counts(2, 3), None);
         assert_eq!(checked_sweep_top_index(3, 4), 9);
 
         assert_eq!(validate_horology_size(64.0, 16384), Some(64));
@@ -610,6 +623,7 @@ mod tests {
         assert_eq!(validate_horology_size(3.5, 64), None);
         assert_eq!(validate_horology_size(65.0, 64), None);
         assert_eq!(validate_horology_size(f64::NAN, 64), None);
+        assert_eq!(validate_horology_size(f64::INFINITY, 64), None);
 
         assert_eq!(validate_horology_dents(0.0, 64), Some(0));
         assert_eq!(validate_horology_dents(-0.0, 64), Some(0));
@@ -618,16 +632,35 @@ mod tests {
         assert_eq!(validate_horology_dents(-3.0, 64), None);
         assert_eq!(validate_horology_dents(2.5, 64), None);
         assert_eq!(validate_horology_dents(f64::INFINITY, 64), None);
+        assert_eq!(validate_horology_dents(f64::NAN, 64), None);
     }
 
     #[test]
     fn convex_polygon_oracle_and_large_fast_path_agree() {
-        // CCW triangle, CW square, bowtie, collinear, star pentagram, and 24-gon (fast path)
+        // CCW triangle, CW square, bowtie, collinear, star pentagram, and 32-gon (fast path)
         let tri_ccw = [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)];
         assert_eq!(validate_convex_polygon(&tri_ccw), Some(false));
         assert_eq!(
             validate_convex_polygon(&tri_ccw),
             spec_validate_convex_polygon_oracle(&tri_ccw)
+        );
+        // Non-finite vertex coordinates
+        assert_eq!(
+            validate_convex_polygon(&[(f64::NAN, 0.0), (1.0, 0.0), (0.0, 1.0)]),
+            None
+        );
+        assert_eq!(
+            validate_convex_polygon(&[(0.0, f64::INFINITY), (1.0, 0.0), (0.0, 1.0)]),
+            None
+        );
+        // Overflowing edge difference in cross product
+        assert_eq!(
+            validate_convex_polygon(&[(-1e308, 0.0), (1e308, 0.0), (0.0, 1.0)]),
+            None
+        );
+        assert_eq!(
+            validate_convex_polygon(&[(0.0, -1e308), (1.0, 0.0), (0.0, 1e308)]),
+            None
         );
 
         let sq_cw = [(0.0, 0.0), (0.0, 2.0), (3.0, 2.0), (3.0, 0.0)];
@@ -658,11 +691,25 @@ mod tests {
             validate_convex_polygon(&poly32),
             spec_validate_convex_polygon_oracle(&poly32)
         );
-        poly32.reverse();
-        assert_eq!(validate_convex_polygon(&poly32), Some(true));
+        // Slightly non-convex 32-gon (one vertex indented inward)
+        let mut concave32 = poly32.clone();
+        concave32[5] = (concave32[5].0 * 0.5, concave32[5].1 * 0.5);
+        assert_eq!(validate_convex_polygon(&concave32), None);
+        // Zero-length duplicate vertex in 32-gon
+        let mut dup32 = poly32.clone();
+        dup32[3] = dup32[2];
+        assert_eq!(validate_convex_polygon(&dup32), None);
+        // Non-finite vertex in 32-gon
+        let mut nan32 = poly32.clone();
+        nan32[10] = (f64::NAN, 0.0);
+        assert_eq!(validate_convex_polygon(&nan32), None);
+        // Horizontal edge transition test on 20-gon with flat horizontal edges
+        let mut flat20 = poly32.clone();
+        flat20.reverse();
+        assert_eq!(validate_convex_polygon(&flat20), Some(true));
         assert_eq!(
-            validate_convex_polygon(&poly32),
-            spec_validate_convex_polygon_oracle(&poly32)
+            validate_convex_polygon(&flat20),
+            spec_validate_convex_polygon_oracle(&flat20)
         );
 
         // 21-vertex star polygon (step 2 mod 21 -> 2 revolutions -> MUST be rejected!)
@@ -681,19 +728,30 @@ mod tests {
         // Too few vertices
         assert_eq!(validate_convex_polygon(&[(0.0, 0.0), (1.0, 0.0)]), None);
 
-        // Sweep offset validation: normal vs extreme precision collapse
+        // Sweep offset validation: normal, negative offsets, non-finite, extreme precision collapse
         let ccw_sq = [(0.0, 0.0), (3.0, 0.0), (3.0, 2.0), (0.0, 2.0)];
         assert!(validate_sweep_offsets(
             &ccw_sq,
-            &[(0.0, 0.0, 0.0), (1.0, 2.0, 5.0)]
+            &[(0.0, 0.0, 0.0), (1.0, 2.0, 5.0), (-2.0, -3.0, 9.0)]
         ));
         assert!(!validate_sweep_offsets(
             &ccw_sq,
             &[(0.0, 0.0, 0.0), (1e30, 0.0, 1.0)]
         ));
+        assert!(!validate_sweep_offsets(
+            &ccw_sq,
+            &[(0.0, 0.0, 0.0), (0.0, 1e30, 1.0)]
+        ));
         assert!(!validate_sweep_offsets(&ccw_sq, &[(f64::NAN, 0.0, 0.0)]));
+        assert!(!validate_sweep_offsets(&ccw_sq, &[(0.0, f64::NAN, 0.0)]));
+        assert!(!validate_sweep_offsets(&ccw_sq, &[(1e308, 1e308, 0.0)]));
+        assert!(validate_sweep_offsets(&ccw_sq, &[]));
         assert!(!validate_sweep_offsets(
             &[(0.0, 0.0), (1.0, 0.0)],
+            &[(0.0, 0.0, 0.0)]
+        ));
+        assert!(!validate_sweep_offsets(
+            &[(f64::NAN, 0.0), (1.0, 0.0), (0.0, 1.0)],
             &[(0.0, 0.0, 0.0)]
         ));
     }
