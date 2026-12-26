@@ -1,0 +1,249 @@
+{
+  "platform": "wsl",
+  "batches": 3,
+  "parts_per_run": 24,
+  "total_bytes": 10900319165,
+  "total_gib": 10.1517,
+  "total_gb_decimal": 10.9003,
+  "byte_identical_all_templates": true,
+  "peak_rss_kib": {
+    "official": 2688,
+    "lto": 2496,
+    "reins": 767616
+  },
+  "sink": {
+    "rounds": 3,
+    "official": {
+      "median_s": 24.348,
+      "mean_s": 24.343,
+      "stdev_s": 0.01,
+      "cv_pct": 0.04,
+      "min_s": 24.332,
+      "max_s": 24.35
+    },
+    "lto": {
+      "median_s": 19.794,
+      "mean_s": 19.806,
+      "stdev_s": 0.04,
+      "cv_pct": 0.2,
+      "min_s": 19.774,
+      "max_s": 19.85
+    },
+    "reins": {
+      "median_s": 11.073,
+      "mean_s": 11.065,
+      "stdev_s": 0.016,
+      "cv_pct": 0.15,
+      "min_s": 11.046,
+      "max_s": 11.076
+    },
+    "speedup_vs_official": 2.199,
+    "speedup_vs_lto": 1.788,
+    "reins_mib_per_s": 938.8,
+    "official_mib_per_s": 426.9,
+    "lto_mib_per_s": 525.2,
+    "samples_s": {
+      "official": [
+        24.35,
+        24.348,
+        24.332
+      ],
+      "lto": [
+        19.85,
+        19.774,
+        19.794
+      ],
+      "reins": [
+        11.073,
+        11.046,
+        11.076
+      ]
+    }
+  },
+  "disk": {
+    "rounds": 1,
+    "write_median_s": {
+      "official": 28.814,
+      "lto": 23.647,
+      "reins": 16.961
+    },
+    "fsync_median_s": {
+      "official": 2.674,
+      "lto": 50.774,
+      "reins": 71.377
+    },
+    "total_with_fsync_s": {
+      "official": 31.488,
+      "lto": 74.421,
+      "reins": 88.338
+    },
+    "write_speedup_vs_official": 1.699,
+    "write_speedup_vs_lto": 1.394,
+    "total_speedup_vs_official": 0.356,
+    "total_speedup_vs_lto": 0.842,
+    "reins_write_mib_per_s": 612.9,
+    "reins_total_mib_per_s": 117.7
+  },
+  "part_templates": [
+    {
+      "part": "torus_max_8.4M",
+      "desc": "满预算圆环 (4096×2048 = 8.39M 顶点)",
+      "bytes": 783493591,
+      "mib": 747.2,
+      "sha256_prefix": "7bc9faf8a7238f13",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 767616,
+      "warmup_disk_ms": {
+        "official": 1912.22,
+        "lto": 1506.92,
+        "reins": 1193.5
+      },
+      "sink_official_ms": 1606.48,
+      "sink_lto_ms": 1264.18,
+      "sink_reins_ms": 746.97,
+      "sink_speedup_vs_official": 2.151,
+      "sink_speedup_vs_lto": 1.692,
+      "reins_mib_per_s": 1000.3
+    },
+    {
+      "part": "sphere_max_8.4M",
+      "desc": "满预算球体 (4096×2047 = 8.38M 顶点)",
+      "bytes": 770981707,
+      "mib": 735.27,
+      "sha256_prefix": "7b0ebea67fb04140",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 755520,
+      "warmup_disk_ms": {
+        "official": 2268.04,
+        "lto": 4066.86,
+        "reins": 9568.77
+      },
+      "sink_official_ms": 1582.79,
+      "sink_lto_ms": 1251.52,
+      "sink_reins_ms": 667.19,
+      "sink_speedup_vs_official": 2.372,
+      "sink_speedup_vs_lto": 1.876,
+      "reins_mib_per_s": 1102.0
+    },
+    {
+      "part": "rose_max_8.4M",
+      "desc": "满预算机刻表盘 (4096×1023 = 8.39M 顶点)",
+      "bytes": 387638712,
+      "mib": 369.68,
+      "sha256_prefix": "37c54ad42b99a598",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 381120,
+      "warmup_disk_ms": {
+        "official": 2183.67,
+        "lto": 914.38,
+        "reins": 645.74
+      },
+      "sink_official_ms": 967.63,
+      "sink_lto_ms": 812.16,
+      "sink_reins_ms": 456.65,
+      "sink_speedup_vs_official": 2.119,
+      "sink_speedup_vs_lto": 1.778,
+      "reins_mib_per_s": 809.5
+    },
+    {
+      "part": "turn_max_4.3M",
+      "desc": "满精度槽纹表圈 (16384×64 = 4.26M 顶点)",
+      "bytes": 391730453,
+      "mib": 373.58,
+      "sha256_prefix": "d8aa733a0d94ca68",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 385344,
+      "warmup_disk_ms": {
+        "official": 1113.21,
+        "lto": 820.37,
+        "reins": 535.97
+      },
+      "sink_official_ms": 861.15,
+      "sink_lto_ms": 712.82,
+      "sink_reins_ms": 341.65,
+      "sink_speedup_vs_official": 2.521,
+      "sink_speedup_vs_lto": 2.086,
+      "reins_mib_per_s": 1093.4
+    },
+    {
+      "part": "arc_max_4.3M",
+      "desc": "满精度阿基米德游丝 (32768×32 = 4.33M 顶点)",
+      "bytes": 402492925,
+      "mib": 383.85,
+      "sha256_prefix": "43cb32dd9ad15e1e",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 395136,
+      "warmup_disk_ms": {
+        "official": 1148.36,
+        "lto": 901.95,
+        "reins": 641.3
+      },
+      "sink_official_ms": 948.51,
+      "sink_lto_ms": 794.86,
+      "sink_reins_ms": 436.96,
+      "sink_speedup_vs_official": 2.171,
+      "sink_speedup_vs_lto": 1.819,
+      "reins_mib_per_s": 878.5
+    },
+    {
+      "part": "beam_max_4.3M",
+      "desc": "满精度贝塞尔表桥 (32768×32 = 4.33M 顶点)",
+      "bytes": 396022635,
+      "mib": 377.68,
+      "sha256_prefix": "96f4be495dc90b9a",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 389184,
+      "warmup_disk_ms": {
+        "official": 1198.94,
+        "lto": 901.65,
+        "reins": 620.82
+      },
+      "sink_official_ms": 946.71,
+      "sink_lto_ms": 797.09,
+      "sink_reins_ms": 538.25,
+      "sink_speedup_vs_official": 1.759,
+      "sink_speedup_vs_lto": 1.481,
+      "reins_mib_per_s": 701.7
+    },
+    {
+      "part": "ring_max_4.2M",
+      "desc": "256 截面车削表环 (16384×256 = 4.19M 顶点)",
+      "bytes": 334948735,
+      "mib": 319.43,
+      "sha256_prefix": "a445557d463fdc7d",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 330048,
+      "warmup_disk_ms": {
+        "official": 1006.39,
+        "lto": 1722.72,
+        "reins": 4651.94
+      },
+      "sink_official_ms": 813.81,
+      "sink_lto_ms": 680.96,
+      "sink_reins_ms": 330.23,
+      "sink_speedup_vs_official": 2.464,
+      "sink_speedup_vs_lto": 2.062,
+      "reins_mib_per_s": 967.3
+    },
+    {
+      "part": "revolve_max_2.1M",
+      "desc": "512 段旋转雕塑柱 (4096×512 = 2.10M 顶点)",
+      "bytes": 165691795,
+      "mib": 158.02,
+      "sha256_prefix": "da9bfd2e74bad8d2",
+      "official_rss_kib": 2688,
+      "reins_rss_kib": 164352,
+      "warmup_disk_ms": {
+        "official": 4584.32,
+        "lto": 2067.87,
+        "reins": 4072.87
+      },
+      "sink_official_ms": 400.37,
+      "sink_lto_ms": 298.55,
+      "sink_reins_ms": 158.25,
+      "sink_speedup_vs_official": 2.53,
+      "sink_speedup_vs_lto": 1.887,
+      "reins_mib_per_s": 998.6
+    }
+  ]
+}

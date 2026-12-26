@@ -20,6 +20,9 @@ Hardware: **Intel Core Ultra 7 270K Plus** (single-threaded, CPU 2 pinned, paire
 
 | Benchmark Workload | Platform | `sculta-rattle` Official | `sculta-rattle` LTO | **`sculta-reins` (L3+)** | Speedup (vs Off / LTO) |
 |---|---|---:|---:|---:|---:|
+| **10.15 GiB (10.90 GB) Max-Ceiling Pure Compute** (24 parts, 3 rounds) | **Windows 11** | 31.56 s *(CV 0.04%)* | 27.37 s *(CV 0.02%)* | **12.27 s** *(847.0 MiB/s)* | **2.57× / 2.23×** |
+| **10.15 GiB (10.90 GB) Max-Ceiling Pure Compute** (24 parts, 3 rounds) | **WSL2 Ubuntu** | 24.35 s *(CV 0.04%)* | 19.79 s *(CV 0.20%)* | **11.07 s** *(938.8 MiB/s)* | **2.20× / 1.79×** |
+| **10.15 GiB Real Disk Write (cached)** (24 files materialized on ext4) | **WSL2 Ubuntu** | 28.81 s | 23.65 s | **16.96 s** *(612.9 MiB/s)* | **1.70× / 1.39×** |
 | **Ultra-Complex 10-Part Assembly** (6.51M tris, 239.9 MiB OBJ, 7 rounds) | **Windows 11** | 944.00 ms *(CV 0.3%)* | 844.96 ms *(CV 0.4%)* | **479.19 ms** *(500.6 MiB/s)* | **1.97× / 1.76×** *(7/7)* |
 | **Ultra-Complex 10-Part Assembly** (6.51M tris, 239.9 MiB OBJ, 7 rounds) | **WSL2 Ubuntu** | 760.73 ms *(CV 1.1%)* | 637.23 ms *(CV 2.3%)* | **428.01 ms** *(560.4 MiB/s)* | **1.78× / 1.49×** *(7/7)* |
 | **Meridian 12-Part Watch Assembly** (176k tris, 7.03 MiB OBJ, 9 rounds) | **WSL2 Ubuntu** | 31.27 ms | 28.13 ms | **19.54 ms** | **1.60× / 1.44×** |
