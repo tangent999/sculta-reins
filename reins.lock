@@ -18,13 +18,14 @@ version = 3
 "crates/reins-proved-ops/src/lib.rs" = "sha256:afaee61d25a2ff281d19c94fa4efcf1ce08ad4b71067e05214865135bc316683"
 "crates/sculta-kernel/Cargo.toml" = "sha256:2e89f53c11c37e92caf419700b2467ea023c5133ebecb3380c75abd41617006f"
 "crates/sculta-kernel/src/spec_mesh.rs" = "sha256:de8105eb52bbcef8b760bc03c69fe6ef2b902e0b8aaff70a5bb6fe35a1c232ee"
+"crates/sculta-kernel/tests/spec_kernel_tests.rs" = "sha256:ee6da4a99cdc65e39ef4df3ff07808b9d3af6ce2afabc9e79864b4e95869fdec"
 "crates/sculta-parse/Cargo.toml" = "sha256:2778392a0150376a47619445feb4385c331b8fa39891f1b6cbfd29908e053e98"
 "crates/sculta-parse/src/spec_parse.rs" = "sha256:f8743e29f10f67e045f4b1784f54698b3c42b6784a3ef1127656637d9635ac65"
 "src/spec_cli.rs" = "sha256:59bd6082afba93ef6cd798a9ad57f9788a644cdcff7e9a01e2eac7514c2bd46d"
 "tests/spec_cli_integration.rs" = "sha256:8711f654df548b91d076fe8c36ad42d716745369a656fe3f5fe9b996ab9c249b"
 
 [tests]
-count = 14
+count = 17
 names = [
     "reins-contracts::attribute_contracts_pass_on_valid_inputs",
     "reins-contracts::ensures_catches_early_return_violation_in_debug",
@@ -32,6 +33,9 @@ names = [
     "reins-contracts::requires_catches_invalid_caller_in_debug",
     "reins-proved-ops::tests::proved_buf_uninit_operations_are_exact",
     "reins-proved-ops::tests::proved_ops_slice_array_vec_and_word_loads",
+    "sculta-kernel::dragonbox_covers_zero_subnormal_shorter_regular_and_extreme_exponents",
+    "sculta-kernel::spin_plan_sweep_grid_and_rail_emitters_cover_all_branches",
+    "sculta-kernel::usize_formatter_and_solid_batch_cover_all_paths",
     "sculta-parse::tests::convex_polygon_oracle_and_large_fast_path_agree",
     "sculta-parse::tests::differential_budgets_clamps_and_horology_sizes",
     "sculta-parse::tests::differential_positive_cone_pipe_torus",
