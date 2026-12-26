@@ -21,7 +21,7 @@ version = 3
 "crates/sculta-parse/Cargo.toml" = "sha256:2778392a0150376a47619445feb4385c331b8fa39891f1b6cbfd29908e053e98"
 "crates/sculta-parse/src/spec_parse.rs" = "sha256:f8743e29f10f67e045f4b1784f54698b3c42b6784a3ef1127656637d9635ac65"
 "src/spec_cli.rs" = "sha256:59bd6082afba93ef6cd798a9ad57f9788a644cdcff7e9a01e2eac7514c2bd46d"
-"tests/spec_cli_integration.rs" = "sha256:e8e979ee204d9dc3516bc4bf680c984713acc9b29e098bbaa81b520105e227d9"
+"tests/spec_cli_integration.rs" = "sha256:8711f654df548b91d076fe8c36ad42d716745369a656fe3f5fe9b996ab9c249b"
 
 [tests]
 count = 14

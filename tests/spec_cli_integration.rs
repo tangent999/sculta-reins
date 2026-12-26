@@ -35,7 +35,7 @@ fn dragonbox_kernel_matches_rust_display_across_edge_and_trig_values() {
         f64::from_bits(2),
         std::f64::consts::PI,
         std::f64::consts::TAU,
-        1_125_899_906_842_624.25,
+        f64::from_bits(0x4310_0000_0000_0001),
     ];
     for &x in specials {
         for &v in &[x, -x] {
@@ -313,7 +313,7 @@ fn kernel_verified_plan_and_emitter_reject_invalid_inputs_cleanly() {
     assert!(emitter.is_empty());
     assert!(emitter.append_group(b"test"));
     assert!(!emitter.is_empty());
-    assert!(emitter.len() > 0);
+    assert_eq!(emitter.len(), 7);
     assert!(!emitter.as_slice().is_empty());
     assert!(!emitter.append_ring_vertices_cached_z(&[0u64], 0u64)); // odd length
     assert!(!emitter.append_xyz_vertices(&[0u64, 0u64])); // not multiple of 3
