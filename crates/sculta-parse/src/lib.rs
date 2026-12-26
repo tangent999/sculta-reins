@@ -243,8 +243,8 @@ pub fn validate_convex_polygon(points: &[(f64, f64)]) -> Option<bool> {
             return None;
         }
 
-        let cross = dx * (b - y) - dy * (a - x);
-        if !cross.is_finite() || is_zero_f64(cross) {
+        let cross = checked_cross_2d(x, y, u, v, a, b)?;
+        if is_zero_f64(cross) {
             return None;
         }
         let sign: i8 = if cross > 0.0 { 1 } else { -1 };
@@ -288,6 +288,36 @@ fn next_ring_index(i: usize, n: usize) -> usize {
     }
 }
 
+/// Computes `(u - x) * (b - y) - (v - y) * (a - x)` with NaN-free intermediate guards
+/// proved by Kani/CBMC (no `inf - inf` or `inf * 0.0` can ever occur).
+#[inline]
+#[must_use]
+fn checked_cross_2d(x: f64, y: f64, u: f64, v: f64, a: f64, b: f64) -> Option<f64> {
+    if !x.is_finite()
+        || !y.is_finite()
+        || !u.is_finite()
+        || !v.is_finite()
+        || !a.is_finite()
+        || !b.is_finite()
+    {
+        return None;
+    }
+    let dx1 = u - x;
+    let dy2 = b - y;
+    let dy1 = v - y;
+    let dx2 = a - x;
+    if !dx1.is_finite() || !dy2.is_finite() || !dy1.is_finite() || !dx2.is_finite() {
+        return None;
+    }
+    let p1 = dx1 * dy2;
+    let p2 = dy1 * dx2;
+    if !p1.is_finite() || !p2.is_finite() {
+        return None;
+    }
+    let cross = p1 - p2;
+    if cross.is_finite() { Some(cross) } else { None }
+}
+
 #[must_use]
 fn validate_convex_all_pairs(points: &[(f64, f64)]) -> Option<bool> {
     let n = points.len();
@@ -299,8 +329,8 @@ fn validate_convex_all_pairs(points: &[(f64, f64)]) -> Option<bool> {
             if k == i || k == j {
                 continue;
             }
-            let cross = (u - x) * (b - y) - (v - y) * (a - x);
-            if !cross.is_finite() || is_zero_f64(cross) {
+            let cross = checked_cross_2d(x, y, u, v, a, b)?;
+            if is_zero_f64(cross) {
                 return None;
             }
             let sign: i8 = if cross > 0.0 { 1 } else { -1 };
@@ -328,6 +358,11 @@ pub fn validate_sweep_offsets(points: &[(f64, f64)], path: &[(f64, f64, f64)]) -
     if n < 3 {
         return false;
     }
+    for &(px, py) in points {
+        if !px.is_finite() || !py.is_finite() {
+            return false;
+        }
+    }
     for &(dx, dy, _) in path {
         if !dx.is_finite() || !dy.is_finite() {
             return false;
@@ -350,8 +385,10 @@ pub fn validate_sweep_offsets(points: &[(f64, f64)], path: &[(f64, f64, f64)]) -
             };
             let a = px + dx;
             let b = py + dy;
-            let turn = (u - x) * (b - y) - (v - y) * (a - x);
-            if !turn.is_finite() || turn <= 0.0 {
+            let Some(turn) = checked_cross_2d(x, y, u, v, a, b) else {
+                return false;
+            };
+            if turn <= 0.0 {
                 return false;
             }
             x = u;
