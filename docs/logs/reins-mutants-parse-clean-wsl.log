@@ -1,0 +1,47 @@
+Found 251 mutants to test
+ok       Unmutated baseline in 3s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:50:38: replace || with && in validate_pipe_dims in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:60:38: replace || with && in validate_torus_dims in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:63:21: replace + with * in validate_torus_dims in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:109:49: replace || with && in validate_sweep_counts in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:154:25: replace || with && in validate_horology_size in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:189:25: replace || with && in validate_horology_dents in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:221:10: replace <= with > in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:232:27: replace || with && in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:241:20: replace - with + in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:240:20: replace - with + in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:240:20: replace - with / in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:242:47: replace || with && in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:242:28: replace || with && in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:242:67: replace && with || in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:250:33: replace > with >= in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:257:27: replace > with < in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:257:27: replace > with >= in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:257:53: replace && with || in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:257:59: replace > with == in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:257:59: replace > with < in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:257:59: replace > with >= in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:279:18: replace < with <= in validate_convex_polygon in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:300:9: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:301:9: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:299:9: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:298:9: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:297:9: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:309:65: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:309:45: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:309:25: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:314:24: replace || with && in checked_cross_2d in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:336:37: replace > with >= in validate_convex_all_pairs in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:347:22: replace < with <= in validate_convex_all_pairs in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:358:10: replace < with == in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:358:10: replace < with <= in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:362:28: replace || with && in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:367:28: replace || with && in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:376:25: replace + with * in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:377:25: replace + with - in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:378:25: replace + with - in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:377:25: replace + with * in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:381:19: replace < with <= in validate_sweep_offsets in 0s build + 0s test
+MISSED   crates/sculta-parse/src/lib.rs:386:24: replace + with - in validate_sweep_offsets in 0s build + 0s test
+TIMEOUT  crates/sculta-parse/src/lib.rs:164:14: replace < with <= in validate_horology_size in 0s build + 30s test
+251 mutants tested in 38s: 43 missed, 206 caught, 1 unviable, 1 timeouts

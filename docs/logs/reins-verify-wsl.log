@@ -1,0 +1,147 @@
+[reins 1/6] Auditing governed Rust AST (crates/reins-contracts-macros/src, crates/reins-contracts/src, crates/reins-contracts/tests, crates/reins-proved-ops/src, crates/sculta-kernel/src, crates/sculta-kernel/tests, crates/sculta-parse/src, src, tests) for L0/L2/L3 bypass attempts...
+  OK (19 Rust file(s) AST-audited, 0 bypass attempts)
+[reins 2/6] Verifying manifest lint inheritance, L3 Verus metadata & `.cargo/config` hygiene (6 member(s))...
+  OK (root `forbid` lints intact, all 6 member(s) satisfy L0–L3 manifest policy, no rustflags lint-capping detected)
+[reins 3/6] Checking protected-file lock (`reins.lock`) & Git tamper guard...
+  OK (`reins.lock` verified for 20 file(s); working tree clean)
+[reins L2] Auditing Kani function-contract & harness coverage (1 L2+ crate(s))...
+  OK (sculta-parse [L2]: 13/13 `pub fn` contracted & proved [100.0% >= 100.0%], 13 Kani harness(es))
+[reins L3] Auditing Verus deductive spec & `verus!` coverage (1 L3 crate(s))...
+  OK (sculta-kernel [L3]: 20/20 `pub fn` inside `verus!` with specs [100.0% >= 100.0%], 22 `spec fn`, 13 `proof fn`)
+[reins 4/6] Checking code formatting (`cargo fmt --all -- --check`)...
+[reins 5/6] Running strict compile-time gate (`cargo clippy --workspace --all-targets -- -D warnings`)...
+    Checking sculta-parse v0.2.2 (/home/fy/sculta-reins-wsl/crates/sculta-parse)
+    Checking sculta-reins v0.2.2 (/home/fy/sculta-reins-wsl)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.01s
+[reins 6/6] Running tests including ignored (`cargo test --workspace --exclude reins-contracts-macros --all-targets -- --include-ignored`) & verifying inventories...
+   Compiling sculta-parse v0.2.2 (/home/fy/sculta-reins-wsl/crates/sculta-parse)
+   Compiling sculta-reins v0.2.2 (/home/fy/sculta-reins-wsl)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.77s
+     Running unittests src/lib.rs (target/debug/build/reins-contracts/1e4fbbaa36dc143f/out/reins_contracts-1e4fbbaa36dc143f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contract_macros.rs (target/debug/build/reins-contracts/696e1b604ce94315/out/contract_macros-696e1b604ce94315)
+
+running 4 tests
+test attribute_contracts_pass_on_valid_inputs ... ok
+test ensures_catches_early_return_violation_in_debug - should panic ... ok
+test requires_catches_invalid_caller_in_debug - should panic ... ok
+test ensures_catches_tail_return_violation_in_debug - should panic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/reins-proved-ops/50d24582e67986bb/out/reins_proved_ops-50d24582e67986bb)
+
+running 2 tests
+test tests::proved_buf_uninit_operations_are_exact ... ok
+test tests::proved_ops_slice_array_vec_and_word_loads ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/sculta-kernel/cbfeba1e0dfb3aa6/out/sculta_kernel-cbfeba1e0dfb3aa6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/spec_kernel_tests.rs (target/debug/build/sculta-kernel/c2c1d251159fbada/out/spec_kernel_tests-c2c1d251159fbada)
+
+running 3 tests
+test usize_formatter_and_solid_batch_cover_all_paths ... ok
+test spin_plan_sweep_grid_and_rail_emitters_cover_all_branches ... ok
+test dragonbox_covers_zero_subnormal_shorter_regular_and_extreme_exponents ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/sculta-parse/be464c51bbe54dd0/out/sculta_parse-be464c51bbe54dd0)
+
+running 3 tests
+test tests::differential_positive_cone_pipe_torus ... ok
+test tests::convex_polygon_oracle_and_large_fast_path_agree ... ok
+test tests::differential_budgets_clamps_and_horology_sizes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/sculta-reins/df60ea60d2f153af/out/sculta_reins-df60ea60d2f153af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/sculta_horology.rs (target/debug/build/sculta-reins/62741e881375fba0/out/sculta_horology_reins-62741e881375fba0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/sculta-reins/323e8b3078b3ea13/out/sculta_reins-323e8b3078b3ea13)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/spec_cli_integration.rs (target/debug/build/sculta-reins/c2f2131f47e90e52/out/spec_cli_integration-c2f2131f47e90e52)
+
+running 5 tests
+test box_and_frustum_match_spec_corners_and_exact_obj_examples ... ok
+test kernel_verified_plan_and_emitter_reject_invalid_inputs_cleanly ... ok
+test dragonbox_kernel_matches_rust_display_across_edge_and_trig_values ... ok
+Usage: sculta-rattle box WIDTH DEPTH HEIGHT
+       sculta-rattle frustum BASE_X BASE_Y TOP_X TOP_Y HEIGHT
+       cyl R H N | cone BASE_R TOP_R H N | pipe OUTER INNER H N
+       sphere R U V | torus MAJOR MINOR U V | revolve N R0 Z0 R1 Z1 ...
+       extrude H X Y ... | sweep X Y ... -- DX DY Z ...
+       Use @tolerance for arc segments
+Dimensions must be finite numbers greater than 1e-9.
+test all_eleven_core_commands_and_error_paths_work ... ok
+meridian: invalid profile or station count
+test all_six_meridian_horology_commands_and_bug_fixes_work ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+  Running doc-tests...
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+   Doc-tests reins_contracts
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests reins_contracts_macros
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests reins_proved_ops
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_kernel
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_parse
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sculta_reins
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+  OK (test inventory intact: 17 discovered >= 17 locked)
+  OK (Kani harness inventory intact: 13 discovered >= 13 locked)
+  OK (Verus L3 inventory intact: 55 discovered >= 55 locked)
+
+ALL REINS VERIFICATION GATES PASSED.

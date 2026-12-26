@@ -1,0 +1,112 @@
+﻿rustup :     Checking upstream-sculta-audit v0.1.0 (C:\Users\Admin\Desktop\workspace\sculta-reins-bench\build\upstream-
+l0-audit)
+At line:52 char:12
++ $outMain = rustup run 1.100.1-x86_64-pc-windows-msvc cargo clippy --b ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Checking up...tream-l0-audit):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src\bin\sculta_rattle.rs:35:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:36:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:40:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:44:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:50:21: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:52:17: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:52:53: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:52:58: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:54:17: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:54:50: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:54:55: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:56:27: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:56:32: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:56:37: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:56:42: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:62:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:67:16: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:118:17: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:120:23: error: indexing may panic
+src\bin\sculta_rattle.rs:120:34: error: indexing may panic
+src\bin\sculta_rattle.rs:121:22: error: indexing may panic
+src\bin\sculta_rattle.rs:122:22: error: indexing may panic
+src\bin\sculta_rattle.rs:123:24: error: strict comparison of `f32` or `f64`: help: consider comparing them within some 
+margin of error: `(z - h).abs() < error_margin`
+src\bin\sculta_rattle.rs:125:52: error: strict comparison of `f32` or `f64`: help: consider comparing them within some 
+margin of error: `(r - t).abs() < error_margin`
+src\bin\sculta_rattle.rs:138:22: error: indexing may panic
+src\bin\sculta_rattle.rs:140:27: error: indexing may panic
+src\bin\sculta_rattle.rs:142:10: error: slicing may panic
+src\bin\sculta_rattle.rs:145:25: error: slicing may panic
+src\bin\sculta_rattle.rs:145:30: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:146:34: warning: manual implementation of `.is_multiple_of()`: help: replace with: `!stations.
+len().is_multiple_of(3)`
+src\bin\sculta_rattle.rs:148:29: warning: using `chunks_exact` with a constant chunk size: help: consider using `as_chu
+nks` instead: `as_chunks::<3>().0`
+src\bin\sculta_rattle.rs:149:29: error: indexing may panic
+src\bin\sculta_rattle.rs:151:32: error: indexing may panic
+src\bin\sculta_rattle.rs:151:49: error: indexing may panic
+src\bin\sculta_rattle.rs:154:10: error: slicing may panic
+src\bin\sculta_rattle.rs:159:38: warning: using `chunks_exact` with a constant chunk size: help: consider using `as_chu
+nks` instead: `as_chunks::<2>().0.iter()`
+src\bin\sculta_rattle.rs:160:28: error: indexing may panic
+src\bin\sculta_rattle.rs:160:43: error: indexing may panic
+src\bin\sculta_rattle.rs:163:21: error: indexing may panic
+src\bin\sculta_rattle.rs:164:17: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:165:21: error: indexing may panic
+src\bin\sculta_rattle.rs:171:16: error: strict comparison of `f32` or `f64`: help: consider comparing them within some 
+margin of error: `(cross.signum() - winding).abs() > error_margin`
+src\bin\sculta_rattle.rs:178:25: error: indexing may panic
+src\bin\sculta_rattle.rs:178:32: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:183:28: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:184:28: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:193:15: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:195:17: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:195:23: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:195:53: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:195:57: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:197:50: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:199:17: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:199:23: error: used `unwrap()` on a `Result` value
+src\bin\sculta_rattle.rs:199:58: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:199:64: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:224:24: error: casting `f64` to `usize` may truncate the value
+src\bin\sculta_rattle.rs:224:24: error: casting `f64` to `usize` may lose the sign of the value
+src\bin\sculta_rattle.rs:237:11: error: indexing may panic
+src\bin\sculta_rattle.rs:239:24: error: indexing may panic
+src\bin\sculta_rattle.rs:241:30: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:242:29: error: indexing may panic
+src\bin\sculta_rattle.rs:243:39: error: indexing may panic
+src\bin\sculta_rattle.rs:244:31: error: indexing may panic
+src\bin\sculta_rattle.rs:253:32: error: indexing may panic
+src\bin\sculta_rattle.rs:253:37: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_rattle.rs:256:31: error: indexing may panic
+src\bin\sculta_rattle.rs:257:31: error: indexing may panic
+src\bin\sculta_rattle.rs:258:31: error: indexing may panic
+src\bin\sculta_rattle.rs:260:58: error: indexing may panic
+src\bin\sculta_rattle.rs:263:31: error: indexing may panic
+src\bin\sculta_rattle.rs:264:31: error: indexing may panic
+src\bin\sculta_rattle.rs:271:32: error: indexing may panic
+src\bin\sculta_rattle.rs:274:31: error: indexing may panic
+src\bin\sculta_rattle.rs:275:31: error: indexing may panic
+src\bin\sculta_rattle.rs:276:48: error: strict comparison of `f32` or `f64`: help: consider comparing them within some 
+margin of error: `(a + b - a).abs() < error_margin`
+src\bin\sculta_rattle.rs:277:31: error: indexing may panic
+src\bin\sculta_rattle.rs:282:32: error: indexing may panic
+src\bin\sculta_rattle.rs:286:36: error: indexing may panic
+src\bin\sculta_rattle.rs:288:35: warning: using `chunks_exact` with a constant chunk size: help: consider using `as_chu
+nks` instead: `as_chunks::<2>().0`
+src\bin\sculta_rattle.rs:288:25: error: slicing may panic
+src\bin\sculta_rattle.rs:289:35: error: indexing may panic
+src\bin\sculta_rattle.rs:291:33: error: indexing may panic
+src\bin\sculta_rattle.rs:297:31: error: indexing may panic
+src\bin\sculta_rattle.rs:311:5: error: usage of `process::exit`
+src\bin\sculta_rattle.rs:316:27: error: indexing may panic
+src\bin\sculta_rattle.rs:320:35: error: indexing may panic
+src\bin\sculta_rattle.rs:321:26: error: indexing may panic
+src\bin\sculta_rattle.rs:321:46: error: indexing may panic
+src\bin\sculta_rattle.rs:324:37: error: indexing may panic
+src\bin\sculta_rattle.rs:325:40: error: indexing may panic
+src\bin\sculta_rattle.rs:330:15: error: indexing may panic
+src\bin\sculta_rattle.rs:331:63: error: indexing may panic
+src\bin\sculta_rattle.rs:331:68: error: arithmetic operation that can potentially result in unexpected side-effects
+warning: `upstream-sculta-audit` (bin "sculta_rattle") generated 4 warnings
+error: could not compile `upstream-sculta-audit` (bin "sculta_rattle") due to 90 previous errors; 4 warnings emitted

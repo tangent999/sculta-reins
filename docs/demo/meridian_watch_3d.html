@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>sculta-reins - Meridian 12-Part 3D Watch Assembly (L0-L3+ Verus Proved)</title>
+<style>
+:root { --background:#0b0f19; --card:#131a29; --card-border:#253149; --border:#2b3954; --foreground:#e2e8f0; --muted-foreground:#94a3b8; --primary:#3b82f6; --primary-foreground:#ffffff; --accent:#1e293b; }
+* { box-sizing:border-box; }
+body { margin:0; padding:16px; background:var(--background); color:var(--foreground); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; font-size:13px; }
+.py-1\.5 { max-width:1100px; margin:0 auto; }
+.space-y-2 > * + * { margin-top:10px; }
+.flex { display:flex; align-items:center; }
+.flex-wrap { flex-wrap:wrap; }
+.justify-between { justify-content:space-between; }
+.gap-x-3 { column-gap:12px; }
+.gap-y-1\.5 { row-gap:6px; }
+.gap-y-1 { row-gap:4px; }
+.gap-1\.5 { gap:6px; }
+.pb-2 { padding-bottom:10px; }
+.border-b { border-bottom:1px solid var(--card-border); }
+.rounded { border-radius:6px; }
+.rounded-lg { border-radius:10px; }
+.border { border:1px solid var(--border); }
+.px-1\.5 { padding-left:8px; padding-right:8px; }
+.px-2 { padding-left:10px; padding-right:10px; }
+.py-0\.5 { padding-top:4px; padding-bottom:4px; }
+.py-1 { padding-top:6px; padding-bottom:6px; }
+.text-xs { font-size:12px; }
+.font-mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.font-medium { font-weight:600; }
+.relative { position:relative; }
+.absolute { position:absolute; }
+.top-2 { top:10px; } .left-2\.5 { left:12px; }
+.bottom-2 { bottom:10px; } .right-2\.5 { right:12px; }
+.w-full { width:100%; } .h-full { height:100%; } .block { display:block; }
+.overflow-hidden { overflow:hidden; }
+.pointer-events-none { pointer-events:none; }
+.cursor-pointer { cursor:pointer; } .cursor-grab { cursor:grab; }
+.w-20 { width:110px; } .w-8 { width:34px; display:inline-block; }
+select, button { background:var(--card); color:var(--foreground); border:1px solid var(--border); border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer; }
+button[id="btnSpin"], button[id="btnWire"] { transition:opacity .15s; }
+#hudTop, #hudStats { background:rgba(19,26,41,0.86); border:1px solid var(--card-border); backdrop-filter:blur(6px); }
+#partInfo, #hudStats { color:var(--muted-foreground); }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1.5 space-y-2 min-w-0">
+    <!-- Single compact control row -->
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+        <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+          <span>分解</span>
+          <input id="explode" type="range" min="0" max="100" value="0" class="w-20 sm:w-24 accent-[var(--primary)] cursor-pointer" />
+          <span id="explodeVal" class="font-mono tabular-nums text-[var(--foreground)] w-8">0%</span>
+        </label>
+        <select id="partSel" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded px-1.5 py-0.5 text-xs max-w-[160px] cursor-pointer">
+          <option value="all">全部 12 部件</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btnSpin" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs cursor-pointer transition-opacity hover:opacity-90">运转: 开</button>
+        <button id="btnWire" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs cursor-pointer hover:bg-[var(--accent)]">线框</button>
+        <button id="btnReset" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs cursor-pointer hover:bg-[var(--accent)]">重置</button>
+      </div>
+    </div>
+
+    <!-- 3D WebGL Canvas -->
+    <div class="relative w-full rounded-lg overflow-hidden border border-[var(--card-border)]" style="height: 76vh; min-height: 520px;">
+      <canvas id="glCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+      <div id="hudTop" class="pointer-events-none absolute top-2 left-2.5 px-2 py-1 rounded bg-[var(--card)]/85 border border-[var(--card-border)] backdrop-blur-sm text-xs leading-snug">
+        <div class="font-medium text-[var(--foreground)]">Meridian 精密机械腕表 · 12 部件实机建模</div>
+        <div id="partInfo" class="font-mono text-[var(--muted-foreground)] truncate max-w-[300px] sm:max-w-[460px]">拖拽旋转 · 滚轮缩放 · L3+ Verus 零检查内核生成</div>
+      </div>
+      <div id="hudStats" class="pointer-events-none absolute bottom-2 right-2.5 px-2 py-0.5 rounded bg-[var(--card)]/85 border border-[var(--card-border)] backdrop-blur-sm font-mono text-xs tabular-nums text-[var(--muted-foreground)]">
+        加载网格中…
+      </div>
+    </div>
+  </div>
+
+<script>
+const PARTS_META = [
+  { id: "case_back",    name: "精钢斜切表底",        cmd: "sculta-reins cone 18.8 16.4 1.6 256",           color: "#64748b", metal: 0.85, rough: 0.34, flat: true,  nv: 98,   nt: 192,  hnv: 514,   hnt: 1024,  exp: [0, 0, -7.0], spin: null },
+  { id: "case_mid",     name: "表壳外筒中框",        cmd: "sculta-reins pipe 18.8 17.3 5.0 256",           color: "#cbd5e1", metal: 0.90, rough: 0.24, flat: false, nv: 192,  nt: 384,  hnv: 1024,  hnt: 2048,  exp: [0, 0, -3.5], spin: null },
+  { id: "rose_dial",    name: "机刻玫瑰扭索表盘",    cmd: "sculta-horology-reins rose 256 64 15.0 2.0...", color: "#d4a373", metal: 0.80, rough: 0.28, flat: true,  nv: 960,  nt: 1920, hnv: 17152, hnt: 34304, exp: [0, 0, -1.2], spin: null },
+  { id: "inner_ring",   name: "玫瑰金刻度内圈",      cmd: "sculta-reins torus 15.3 0.58 192 48",           color: "#e09f6d", metal: 0.90, rough: 0.20, flat: false, nv: 480,  nt: 960,  hnv: 9216,  hnt: 18432, exp: [0, 0,  1.6], spin: null },
+  { id: "fluted_bezel", name: "36 槽纹精钢表圈",     cmd: "sculta-horology-reins turn 576 8 18.6 15.0...", color: "#e2e8f0", metal: 0.95, rough: 0.18, flat: true,  nv: 864,  nt: 1728, hnv: 20736, hnt: 41472, exp: [0, 0,  4.8], spin: null },
+  { id: "main_gear",    name: "36 齿渐开线主轮",     cmd: "sculta-horology-reins gear 36 8 0.32 2.5...",   color: "#eab308", metal: 0.90, rough: 0.22, flat: true,  nv: 2304, nt: 4608, hnv: 6336,  hnt: 12672, exp: [0, 0,  2.5], spin: [-3.8, 2.2, 0.45, false] },
+  { id: "pinion_gear",  name: "18 齿啮合小轮",       cmd: "sculta-horology-reins gear 18 8 0.32 1.0...",   color: "#60a5fa", metal: 0.88, rough: 0.22, flat: true,  nv: 1152, nt: 2304, hnv: 3168,  hnt: 6336,  exp: [0, 0,  3.4], spin: [4.1439, -1.3475, -0.90, false] },
+  { id: "hairspring",   name: "阿基米德蓝钢游丝",    cmd: "sculta-horology-reins arc 512 8 0.12 1.2...",   color: "#3b82f6", metal: 0.92, rough: 0.16, flat: false, nv: 778,  nt: 1552, hnv: 18470, hnt: 36936, exp: [0, 0,  6.2], spin: [4.1439, -1.3475, 0.16, true] },
+  { id: "bridge",       name: "贝塞尔雕塑表桥",      cmd: "sculta-horology-reins beam 256 8 0.10...",      color: "#94a3b8", metal: 0.92, rough: 0.22, flat: false, nv: 298,  nt: 592,  hnv: 9254,  hnt: 18504, exp: [0, 0,  8.4], spin: null },
+  { id: "sword_hand",   name: "菱形拉伸指针",        cmd: "sculta-reins extrude 0.30 -2.2 0.0 ...",        color: "#f8fafc", metal: 0.96, rough: 0.14, flat: true,  nv: 8,    nt: 12,   hnv: 8,     hnt: 12,    exp: [0, 0,  7.0], spin: [-3.8, 2.2, 0.15, false] },
+  { id: "ruby_jewel",   name: "中心红宝石轴承",      cmd: "sculta-reins sphere 0.95 64 32",                color: "#f43f5e", metal: 0.35, rough: 0.10, flat: false, nv: 182,  nt: 360,  hnv: 1986,  hnt: 3968,  exp: [0, 0,  9.6], spin: null },
+  { id: "crown",        name: "三点位精雕表冠",      cmd: "sculta-reins cyl 2.3 3.0 128",                  color: "#f59e0b", metal: 0.92, rough: 0.20, flat: true,  nv: 50,   nt: 96,   hnv: 258,   hnt: 512,   exp: [3.6, 0, 0],  spin: null },
+];
+
+// Exact 12-part mesh payload parsed directly from real sculta-reins.exe + sculta-horology-reins.exe OBJ stdout (planar delta int16, 0.002 mm precision, gzipped)
+const MESH_GZ_B64 = "H4sIAAAAAAAC/+2dCZwWxfH3q+fZm12OhYXlXO77FEFEUVHUV1QUD0ADXjEmmJhoxJio0WiUxIgxxqiJMR7RJIgaDCpERVFUVBC5lVNYuXaB5dqFvZ6Zer/Tz0DI8zcECSsu9vSnZrumr6pf11P97DzTNSL/bP+C1tdxQaF/ob8k/s24F/9H9bjqodX9SEPJ/aPa4+qS+IV+oT8uqK8v6LmyXSaYAu9Zr1vsT7Egdk7KhJSpKXNIU8mdkxJwtVvsWa/Am2C2yxPVr2ov/VvQIXjOH+Qvj98ZPyGeEV9XvZC0rjoD7s748vgg/zm/Q/C3oJe+qqfJArnIrDAXeG97HWO3xGbGKmItUnqSWqRUwN0S6xh727vAW2EuMgvkhDXC8fljnyuHSrfPH/s0OVS6/bJKavhoHZNafphaTzWbPIlJiqRKmqRLhmRKltSRbMmRulJP6ksDyZWG0kjypLE0kXxpKs2kubSQltJKCqS1tJG20k7aSwfpKJ2ks3SRrtJNuksP6Sm9pLcdoU+tpQVa0+iHI9TsDPSpxWSg3mjRE226o1VXtOuMlh3Rtj1at0X71qDQCjRagEoz0MkHpcag1QjUckGvPijWBc1sUM0C3QxQTgPtFFD3GKGmV7JDt5p8fv9X+FO1nT4Y1Akm+Hn+3+PnxzPjC6onVT9MmlS9oDqTK3+P5/kT/DrBg0E7napDZZV81+wy47zN3nmx52PlsV4pI1LGkkak9Eop58p5sc3eOG+X+a5ZJUOlZvuv+VW4pvs/PLgdqv4n+jW7/r6TWbu/Pxy/231HceSo5qi2fz908h9e+a/T2koLdLDW9u/nTv7DK/91eq3WVhoMndVypf5Oz9YMfTcYHwwNGgSr/X/4v/S/7Z/p9/c7+21IncmdyZVfUrLab0Ct8cG7QQatfqcrtb18T16UCjnO3GSmmm2mjXeO92PvD97L3mxvqbeatJTcy1z5MSVtvG3UuskcZypo9T3+jzy846cFq/VRvVib6crgyWBs0C9IC1b6U/2H/Z/6V/uj/RGk0eR+ypWp/ko/jRpjqbkyaEarR3W1tpEr5a+yQdqbS83DZo6pMu29od5Y7+feQ97T3iTS0+R+zpWhXnuvihoPU7O92UCrKyUlKNSn9NvaXUuD6cHdwUVBTyRY57/nT/b/5N/v30O6n9xkrqxj9J7UuJuapUF3Wj2lhVogY+QPslhyzBBzo/mbWYgELbxjveHeN70feDeQfkBuOFdaMPpCatxIzRyzmFZjxATr9Fkdpydopi4NJgY/DS4M+jAL5fzftcCf5b9JmkWu0C8H+T6U/pRaS4NMWoyj5TptIRfKBJkp5dLZjDI/N8+aecxCJv/n9fIGeieRBpIr8DJBfh6lP6dWZ1NOiwm0DPyN+qLerudoGxB4P3giuCUYHZwYdAoaBilBtb+LVO2nwHXi6mhKn6BWadCGFrfTcqM2lbPlNvmHrAaBAeYyc6d52rxllpkSEzepXh1SqheHW8bVpym9jFo5ZjUtbqNl3C/W1/RevUKP0bpaFLwTPI11XROMDE4NBgS9gq6kXuRO5co1lDxNjaKgLrWvoNVrWqxN5FS5Xh6TD2Sn5JvjzWis6wHzjHnNvG8WmI9JC8i9xpUHKBlNjXyzk9qP0epUqfS36Ez9o16vw7SrpiPBnOAfwSPBL4IfB98NrgwuJV1J7sdceYSSOYyeTs1htPgjLbdoIzlBviX3yhT5WCqRoJ85x1xlfmJ+aR40j5onSY+S+yVXrqKkH6NXUnMKLb5Fy93+Vp2jE/UuvVJP1c5ah1lYAcLTgmeCx4Pf87/rg5wfh5vG1RUgX4dap1L7LlrN0a2aK/1klNwsj8prslR2MQsdQPgMM9Jcbr7D/8rf5Xw53Blc7QDyu6j1GrVvplU/2eVv10X6kv5eb9bL9HTuzDfTNN0dbGSsRcGHwWzSh+RWcGV3kEZpL2pdRu3f02qRbtf63J06S74jd8kT8gp36jdIlWSZpozVwxxt+pOOJteBK1mmitIF1HqC2t+hVQ/Z6ZfqCn1Ln9Hf6i16lZ4ffifgP/t8zUEOoxpoYMjlcKUdJYOpcRU1f0uLt2hZqjncDTtRRsr35U55RJ6XGTKP//SLpBQ5VAyHkivlyipKZlDjEWp+nxYn0nKbv1s/03lY0kR9WMfrjTpWv6HD0fEkPVb769Gk/uRO4spwSsZSYzw1J9JiHi13axb33/pgSaNkrNwkd8vD8heZjI5vynsyWz4kzSb3JlcmU/IwNW6i5iha9KFliV+hm9Bjrr6pU/Sv+oj+Rn+htzLKD/UavZrxxnK+Bu5Grv6C0keoNYXac2m1SSs0g/t9HaSvnCTD5GK5Sq6Vn8gdjPJreUAeYryHOT8AdzdXf0LpVdQaRu2+tGosm/xq3alF+NGP6XGWvqHT6P1Z9HtKn9TH9THS4+Se4sqzlEyjxixqfkyLIlpWayr3F/O5E9mVHgfKyXIGvV+IfmPkUrlcriBdTm4MVy6k5AxqDKRmV1rk0zJVDu/4Il/t9bHmx9//+thGanp93v/6WCA1vT7vf31sITW9Pu9/fWwqNb0+7399bCI1vT7vf31sJDW9Pu9/fcyVml6f978+1peaXp/3vz7mSE2vz/tfH7Okptfn/a+PGVLT6/NXe32s6fF/rof3943fmMM7/nPaS2Zod36L5W6YLObj9OXyzSTQxeQWqMdvzDMo/XL5ndpNBsh4vUGW6Pt6k9zzJfPv6+HVv6Ec3vk/T+7mHmwfzjfKPDzmjV8y304OD+57+BI9PLjv4d/FEsfrAJ7uuMda45Ivmc+Vw6v/Bj2889/hMP++fm3gnhF05MiRI0eOHDly5MiRI0eOap4Gf23pLfv8qNPf6e/0d/o7/Z3+Tn+nv9Pf6e/0d/p/XfS/Pf51pbd0cHwwz6V9Xcl8jXV3+jv9nf5Of6e/09/p7/R3+jv9nf5fP/1vj/8s/nWlwVBKwXTtpy8GRwcz/PP9svgT8THxzvHUeFl1WXUquTFcKYuf78/wjw5eDPrpdB0ic+Rs86EZ7D3vZccuiz0VWxqrjmWnZKdUk3uKK9mx573B3ofmbDOH/XPT2Qv5Ejsk3/ZH+ZXxvxJVr3c8O17NkU3um1ypjI/y3/YHBC8Fx9j+P5Cz2Bs5yJvopccuJtbe/FhZLDUlNaWM3J+4kh6b6A3y3jdnmQ/kRX1dj9NXg8HBXP9bfro/NT4OvQridUkF5MbFp8bTKZnrDw5eDY6j9inyrpxmZpi+3h+9Sm9obEJsRqwwtpNUSG5CbGiskpK+3gxzmnlX7mMn24k6kz3FK/xxfr4/O353fFS8f7wDqT+5u+Oz4/mUrPCHBjODE6l9krwlJ7DTuIM3wSvy+sdujE2MzY6tIM0md2Osf6yIkg7eVHOCeUsms0vwFH0/OD9Y7//M70Q84EfiY+NnxAeQziD3CLGAO1Gy3j+f/ZWnUPtEeV0GmOdNc+9n3jLiAV8Vezg2LfY+aRq5q4g1vIyS5t7z7LJ8nf17b+kQnROMCIr9u/zu/pr4k/Fr4+fGTySdS+7J+Jp4d0qK/RHsHR1i+58u/cwk08S72VvstY5dGvtN7IXYW6QXyF0aax1bTEkTbxI7SafLj6Rm5Z8vNYt/mdSs/SyuYfsX+fzP3RA5VJ/rzx93yCHT6/NxO+WQzcvnz/tJh8yuPt9uTzxkn4vP/9ydeMg+1zUtf03jX9P2U7P2v8Sr2b1Nk2p479TVtTw+/EM1vP96RC3v/yGt3fN7tds/6MiRI0eOHLn44S7+tpPfye/kd/I7+b8S8g8Paist0DaBi//v5HfyO/md/E7+2ij/8ODcoLZSG+iC9uF7hPpIY/2Rzte3gwLerHJTMDdooscTEfpt3g94ZnBTsNlvERwfLPfjfjbnLf5m0hZ/OVyc8/FBC2rcRM06tPgFNZvoXFpdpwX0OJ+eG2v4beU6vY9onfN0k/wK5AaZQrlPxpu+pljeIZ70IN4t+LIZb/K8deYd09FL8co4N/LySI28jnApnN8x66gxnpq7aPETahZLX1rdJ4X02JueNzFCL9nGaIsYtan+mL+zeIPhDXobcZ5b6uDg18R8bhicF9wRlPKO5CHBWj81yOO82y8j7fbX+nlBKvwQ3rFc6t9BzYa0+DW/BbbURcFtwQ1Eap4VLKLnpoywyOrVg1E3yi/5O5C3K94jtxMdeq3MMD8kQnSJ+bu51eTw/ubppqVXbTZzzvKySVleS2+zqYafzvuZc7xbqVlCix/yO+Ja6WFuN/cQ63mg6UHPGxmhh7xXVarL+DXzrzqB+Oij+Y21B+iKbiFm+rv8Ev/n4IHgLqJ5fy+4gkju5zEnp6PhKaQh5M7kykWUfI8ad1Hzz7R4l5ZbAqGXHvQ2ml4n0PubjBLGnu7EL60XyzgisD/N77OLQFdMI+K7H8dTApeYa8zNxAH/nXmMuPB/Z05eQcPXSdPJvcyVv1HyO2rcTM1LaHEcLRvxpXUTPb1OjxPo+WJG6CTXMNpyfgWeqPcRCfpSolH30ebExd4RfEp87leDSUQnvzf4WXBDcDXyfyO4AAs+OziLdDa5C7hyBSU3UONeak6ixYe03EFE7+b0dDo93kjPExlhudWrI79Qj5LriCP9JLGs58l6omnXM22J6H2aGUF88+vNz8w95iHk/4t5zkw2L5qXSC+Se44rj1FyDzWup+YIWhxNy3pEH19PT6/Q4930PIoROtr430eiXs/LkWmHS1KPTL/RyxyZfl7kYFrdJ199NA5mlkO9vurWezCfypxa4G3c6lC79DpS7fBI9RtHpp9vkCFH5PGEuKM2HZfpkalXWdzNlzucP3TPrzpy5MiRI0eOHDly5MhRbadrHNUSetA+r+twcPPlyM2XIzdfbr4cuflytO985fiOagc9qE/Gr5HviaPaQcZh4ObLkZsvR26+3Hw5cvPlKGm+cvxs31HtoCfj2f4uL1UasovAiLLLoESrtUrrSUezW3fpa8Fm3a4l7KNINyW6mWi+m3SdfqaZ8pms5e/bQRH7R5ZpikyVFeSWwM8nidwpi3Uhu1WK9AN9X+M6TD7SudpIi/VtUoU2lvD6ibpF39AZWqardBbpWt1KnN7XdYf+Rd8l/YXc61zZSklYvoqaM2ixhZbv03NjqbD9FdPzXP2IUeL2ehEjL9TFeie/74XyFCHZcl2hUyVFliFnEZJ/pmggaIJGm9BsM3qmmxwpQePNaL5Ld2tHU0+qQKQEZJR7CwNNQ0mVNNmhy4MsqSOnmjypD3qlWhk0lDyiFzeWFtJKyrWVtuTvIJPPzppOSDVUO5DrBt+bJHKLdpee7LDJl2NkAFJN0aOkr2yRJjKIlCGbNLz+ljSSk3lTQra0k4Gk30gucY9PkXryDTmO9A1yp3All5KwvB01B9OiES0H0PMmzbD9NaHnvnIUo6TY6/mM3FO6I4VYefKRrKN0kKHMVCfkzEfyVoIGiiZo1BjN8tCzMijVhmich+Z1JEuWBzu0vSTbT6XWlw6mPLKfbaCXLRlmi7WfYms/GZH9zLT2sxSpXsZ+luliaz/zrP0swn62w79PqmZm5+qH2pCZmkkq1zxrPyfQ5xukMl2JtczSHzDWdNJ2fdraz9PkQr6EklnwK6kZ1t9My9BO8pipsL9N9PwhFjRMqu14RYy8kH08of3Ms/azOFiG/bzMTC219jMzsp8Maz/F1n62aIbJxn62RfZTrh1Mfan8P/aTLtt1RZAZ2U8D0CvTiqCRtZ8m1n4qIvs5wdpPZ+znTOynk3S39tPH2k8P7Kc+/ABSKjPbV46WEmbqBFKmbLb2M5M+TyZlS3usZaDcz1hDSPVltLWf0eRCviElA+HbUzOsn0fL0E4280kP+2tMz0djQVM01Y6Xz8g92XsU2k8faz/dTSfs50zsp7O1nxMi+6mw9tPE2k8jqQjKsJ8Gkf1kyopgu6Y7+3H28z/YT7G69cutXwe/fj1RFUOfxEsAAvrz1VfFhuLgtlsD5rqCKzs5l/PJjLOrdCfnzcxkqW4kt1VDm1vLTG/TQnLFpCr9lKtb8BdVup5UhY1tIn2CbwvtrlKXUAuvQG4NrSrwFRvhF5Jbo6s5L4TfaPnVXAn5IvhF5ArhK2lZRA9LyIV2UEnPYf/L9o63ktFLkKLKylNNq21IuNbawlak3oj0ZWgRR5tSztvQroK8b/UN0Lyaq1UgEeKRQCaBUoxksKEULCmLKxmkmNTlnMknM4UdvnU55zGTOdKUXK6ENteSmW4gBeSakNKkLVcb4S/SpDkpDRtrTOqCbwvtLl26UQuvQK41rTLwFU3he5JrLW0494Rvavk2XAn5fPge5Arg02mZTw/dyIV2kE7PYf+d9o7XntEbIkWalSeVVg2QsKVdi3KRuinSZ6NFCtrkcG6AdhnkY1ZfD81TuZoGEuv1P9lPfK/9BHvtx7f240f2UxTZT5zP8A4+t6H9bLLz9amdp9B+NpAq+cxvJi219hPO98fUK4rmP7Sf0B6KsI/QnkL7WGj5hXv5RZZfbO0nYX9F9PDx3v6W2v6XkwvHC+1nq7Wf0J43WfvZjoTrkDRhP0WR/fjWfvy99hPstZ/4f7WflL324+21n5i1n1hkP/mR/aTwGa7H5za0n8Z2vtraeQrtpxkpnc98HqmztZ9wvrtSLz+a/9B+QnvIxz5Cewrto6fle+7le1i+u7WfhP3l00PXvf11tv13JBeOF9pPrrWf0J4bW/upj4QtkDRhP/mR/cSs/cT22o+3135SIvsJ8XD24+znYO2njbj1y61fB79+XRn7an0fSxP3fb42fZ8f7O4nuPsJ7n6Us5/DZD+ni1u/3Pp18OvX9K/Y97GY+z5fq77Pt3P3E9z9BHc/ytnPYbKflm79cuvX/7B+fWRcbDl3HPzRykHgjv/hWOj8jzuc/3GHO9xRC4/PXBxpd/wPR8/AYeAO53/cIS7+vCNHjhw5cuTIkSNHjhw5cuTIkSNHjhw5cuTIkSNHjhw5cuTIkSNHjr4gtTGOHDly9GVTYWCc/3HkyJHzP44cOXL+x5EjR46c/3HkyJHzP44cOXLk/I8jR46ONP9T4ciRI0dfNuF/ytuY1saRI0eOvmwy4jBw5MiR8z+OHDly/seRI0eOnP9x5MiR8z+OHDly5PyPI0eOjjD/U9G6wpEjR46+bDLlrSuKs329RFZJBe+oz9AneJP9ZzpcnpHwvffZOkk/0tk6UC6TT/Rj7alv6Gv6iraQOvKRztXv6HL9h77Ae+2nUmu2vsxb7l/gynJK5tKyjrSQV2jxBi0/1k/0Mhkos7n+jOboOt2gz8hw3l+3UR/XTEav0FVyifgakz9rO82QLCmXy3lPfSuZrCO1GX2Vykg5SvrLLOTsIl1loZwsp8rpsk536VHSV34vHeUcOVdS5Uxq9ZehkgZ3Dld/T+lRsotRT6fFybTsKl3kCZ2l/bk+QsqkOWmkTtZWjHiZVDB6hrTTP6NrAp9yJMxE0o1aCD4TwWcd+DyDnh+AzyUWn+5o+qpOo02mzKXk27qMHieDz0vU+oBzleWXURKWZ6LTNFq8QcsQn0vkWPCZS6/Z9L5eJ4JPYYTPrv+DT50InwLwGaXN6asMfPqi93vIHeKzGE1PkzPAp1z7UvIH6USPw0HlLDmGdBa5kO9ESVhezqhn0OJkWob4/Bl8juH6SHpuAT6jkL2AES9n5Cx0DPGJOXz2i88mdZ+v/X2+TvSVw7epQgNGKiO3Q0O8tmpcN2sx5yLdSdqA/p+RqqDtlBaS+5RUpavhtnLew6/RbaTPqF+oazlvoMdSeonT22bOWy0eOxipjBED8gkJwiN8JjtmU4Z4zEQ2uXoS4pUrKZInTTjnSw7XmoFES+wrFQwbkFqDR1tSmrShbi7nPXwBXH1qpUGtqN9M6pLy6akJPaZQGuJRj5GyGdEjn5DASJH+C59KJN1t8dmJxOVoGNctWFioVSlpI5qus/quBZ/tFqk1FpVCi0chPawhJfDbHtVcx3mjbR8ivYke49QtZ4SdFp/djFppx4/zrtEQH0HiULp0JM2y+NRF4kwQSJFG0thqlUNqiqYtQChEqX6kf2tSOniEeBVYpFpbVMLyRM0WnJva9iHSjekxhbqZjFDX4pPFqOl78THi8NkfPs3Efb729/m6xB8OhtdLP1JrPNjZ+LZ+8k/pJT3xpYv1JDlezpYN0p5xbsI3d8PbjZZKUG8gA3Wi1qfHy2SrtcNc/GYZyI2SWbINO0nXp/HVS/CJ4+VTXanN9EV9R9/U7vjOhbpA/5/Owae/iB9fQ26O3ot1TcbDF5ML+TWUvESNOdRcoAvxpd3kLXqYQk+rmIfxrEUfM8JTjFQC5rPkIsbdhb9vaHEuwb/XQc6/6UDNlYZIPQbpu8qrepO2lXZoNQztTpQlrC090fifaH4mq94ubW3xuB70zpXzON+AxP1AYJcOA41+8or0pv4cdBssg+hlo8XnZtbqbqyWY6SK0XLlOP2bNkCCy/fi8zjSbdOL5F3ZisRpSL6MPk6Tuyw+TdHsbZ1BH/1kgc7X09H8Ra7VoXQOMt4DMn8nFesEux5+SskUvjXMpuZ88DlaussMepii+eCzSu9i7VrMCCE+W/biU/Zv+GTvxaeRxacTfbyiN2s78ClCs0EymD4+BJ/eaN0fdIaBQlu7/o0DmfMcPv8FH/f52v/nq531Zw2wh9Z7/X24HtSznr65XSWaWD/Z0Hqy+vitHDx8Kj7N2L8GjxYeAVJVsxYp3jf8W4rH3W69fIn1w8V2JVtvV8Eddn3bs/6todY2m1u1j79fY0vCc2K9DFuux9eHXj7sbwv9h+0C1o4qUrldCas1IUlCqlS7CmaiUxoe2bN6xpjdUJ/Q0zdDw1DLxPqWWP/C87/8exvr30P/38rmCuyqWS9aH5pZL9+Y/uqAT4xa9Rklx46XYVfClH/DJ26/JVRYeUvJbUd+H3x2kTbZlXBDtJ7tsCt/oV0FP4u+H4TIrKGH8PvCdssX2vVyna2/0bYs4rzZ4rPVflNIrIIhLuWM/3n4GPAJ/yZWwgZ2lkN88riab7VsavVtYde3AotCffv9IB2kHD77x8d9vvb3+ZpqxB37OfIdBPs9cjyHwf6Opg4Cd/wPx0Z1GOzvKPUdBvs7ipz9/NfDvQPEkSNHjhw5cuTIkSNHjhw5cuToSKb7HTk6KLrOPsvmcHDk7MeRsx9Hzn4cOftx5MjZj6Mvx34axB05Ohi6Tm+vvl9+I44cHQwZh4EjZz+OnP04cvbjyNmPI0fOfhx9afbTIF4/7sjRwdDt1fXj12a9oMdLZzmOZ4He1aVE//D1uH34d4mrdox0IKKIEK9kBVHqXiSWRwHRPIQYLIVEDbmfWChNiDIgsop9+6v0R9qInfh58JvZt79Fv6mp7MNPha9mZ3+1Xkz0gEpIiC+QDl1CzIBtGu7zbMru/aZyDRFZNhB1RIgl0ox4K7/QecQLmAffhx37feQ5fZ/S9+CPpcYACWUM5RZJ6JGF3Mu4JuQ7QYOQeyURSAQd2kPfl0XIvQi+B3r0kEeInVJMVAIh1kYT6DUpQe4S+Ibo0VAWIXdgow6kEl8gVVYQWyCMricSxtzbpYuRMhcS2UC0gg36BqM2h0SWEc1gmT6CzG0hkXmMMk/HInNHZBfi8C1Hl14S4n08/DsW722akFsiPSYTl6VdhP8q9LhOexDloQf8ImJLLNLjibXSGGREVhOh4lNiszQkfkND+BIiNJRoRZCC3CnwcfSI6/agDLnL0CcbPbKlKliP3Ovhm6NHc2mCFOshQarm0KlE1FtNvD0hxl0botndoe/tg38YkfCdffA/Hgxn7YP/QLmKOED/wr+fTCZezmcR/q2IprPNyr0GvrXVo8CE0SS2wufamBSDjI/cPnwMPWJymskm3kM2+pQREaJMjzEtqNkCfh2t1mkj08XKLRLq8YmuROa2yC7EXPwUXR6I5E7g/54OiuRO4P8Osg2EHwg/C36Wjtd+Vm6xeszR3sTXCeUWq8di3RiEcreGX2P1mByEcufCb7V6/DrwxLOxKgIN051BKfiXok8O+OfIw8E6ZimBf0P0eCv4ZB/8u0iKhnIn8A/1GJWE//Qk/DtYu5kFP9Da0a+RexVyCzq0g3ZEcosk9Bhi1uyDf2u5w2y1sUnERhnJlYkmIbdIQo8XTF3wzwn3HoP/Tn0U/BtG+JeA/1iLfxf4Tyz+rUxoNwn8QzuabuVO4BvqcVaS/S/ShN1IZEdjkvDfFnQnkkcC/7Xo8dugALkL4AvRo1DPtPg3gN9m8W+XhH+zICG3SEKPvkFCbpGEHt8LEnKLJPSYGfw7/r2QeVmEfyfo+ST8+ybZ/z+T8D/KJOQO8Q/1+AP4b0ZuQYc88N9gQrm3wTeweuR6qmG8E7FxWIy08HLwcQn8d2NHmoT/jCT8LzV997H/uboemf5l/7P04iT7P5eYcJlSiaeoYsw0PEe63GMjrGRSp9zGYbmbuCANbGyQIiQt0p9aX90Rfrn13d+xvro3/Hzru4danzcA/n3r89onzXll0pozlzWnfeTzVrLmPMWa04qIWUJcq89Yc262a05b+E/tmjNG80AkseaUguYZrDmxaM3x8d0nYdGVkGDR6dAQ1pvQV4v13U35TIVrzjL4TnbNudH6vI/gj7I+70nme0U05x2gJUlznpO05pyetObcan31Qvie1ndPRu5NjCD03hg9Fke+OlxzQt9dInviKSYiKe62vnrPmlOmJdZX71lz1rMGddrH5y3TSZHcIgk9rk/yeX2T5nxL0przF/uZ24P/HL2cNadltOas5RPaSVvvs+YQ8ShoaH11uOYgnX4axPZZc3xdEiR8dbjmhL670K45ic9cuOZ42OmG6DPXDDoamT+N8G8L/TjJ581Kwr95ks+71q6Vez5z/WVGks9LSfJ5A8zWfdacXBll15w9Pi8ml5mcfXxeqQ5PWnO6JK05W6yvSOAffub+lPSZG5yE/2oduA/+s/QWTfgKiXxHgcV/j89bpAtZc/Ii/Dejx0NJa871ST7v6iAhd7jmhHrcmuTznkvyeaVJPm9Yks/7ZxL+nZN83h+SfJ5J8nkXWZ+XwD/0eY9a/Pf4vFyZaQIbtVNsjEpP5iStOS8n+bxbwb9F5PPWoUfPJJ/3XtKac04S/vOT1pzzk/BfHXTDbrrBL8GOlugtQcJXh2t+6Lv7Bg32WXO2aUbgRVGzQj0gf+c++NeVZhb/tfAtrR4jkvCfkoR/B521j/0PlGeS8D8myf5nJuF/chL+fzeF++BfIGq27bPmN5CeXkJukYQe+NCU1Aiv3dG4WY53vOMd7/ivJZ/q4gg5cuTIkSNHjhw5cvS1pn9P4Z3T8JffNO65Z9grmf+RKtWVu3JX7spduSt35a7clbtyV35kle+bKjX5P4TM/ZBx5a7clbtyV+7KXbkrd+Wu3JUfUeUZ/BeQJqn2mffwudOHNjbT5vJD04Znb9ezj2a1nm3yZYQpgN+ozwaFOsw0lmNNK55pLdb3grV6rmkkLXk2uAX7ANbyjPlww9tgTVOeqS3RINio55kGvLU7fGfuNm3CzoHzTX2ZzxOw+bKDfT2b9EKeM36Ft8c25jnj03kqfgR7jZ7mmdg8+DE8HzvS1GHPZX2e2d2l14Zv4jZZchvP8zaQ3Xo7zyVfZDLlBzzjW499EvfzvO/FJsO+QzxHKvQxnrD9hkmXETxJlcV/P8/Cj4Y/y+pfxXvKy+HTZIjFoVKn86T/GPgT7Dt4q3QmOxhC/lj7xtsqngau1Evg+4OZgf+AnRkJPpV3hVex+yDk0y3vU3c2+yDGIM8x1K+m77D+GOQ9zvZezlPPIZ/F+7rTkLac94hXIU8dOZXxdiPra/QxGjzOQr4ynnJ+iT5G81z8BfCl6Pocbb5h6vH28iwJ33b8FPxF4H0VTxSHb1F+hD4uYj6uA4/w7b/30cdIkyc3g18JWN8FfiOYz1+AXglzcxP4Xsh8/xZ0t7Bf4wf0cZ5pLn8C/c08Lf1NnqAeblrKROZrC083j+KJ5mHYxovM3haeyT6bPs7Cdl5ndrfwhP0p7FO5Sz4sb2qWaGawXBvzPHe56ShreabeC5aya7G7BKazfMQeB9//hDea95CY10Wms+ek0v9Y67F3I93rKpPY91juL9Ec9kBmet3YPzhfd/uLNRs+y+suv4Iv9xdpJvtfMr0e6Def9gs1Az7d68n+w/ka9xdoOnyK10uuYF+gBAvYsdKH57B7Yx/zNC2Yb/kq+LPgs+Fj8GXwQ+Bz4T32F5SYPjyJ9xF7mubB95GNlPeHbwtvKP+U8t7U72L5PvIJfHf4PsFHtvwjcxRPm3+kxwbz7F6L9yjvRPngILH3YoblP9Khlu8j06gf8udF/GTKu1D/YnjVo+SvUf9X0J9qH3kMvg/81fAB/EPw/eGvj/h74QfB32L53nIn/Z8Kfxe8D38z/DDw+jV8HP6H1L8I/B9G/2p2Tn4H/lvwf4avgr8E/X/I/D0HX8meofMp/xnzOw18K9i3d4bpxc7pxfoO5eXwx1P/Sd5xPy9YiHV2k96Uv8QegpXwZdpF2pue8h77OIuDxVhnZ2lsesgq9jiVw+/QjpJpusvF+nTa4mivx6gItw9Mgr804t+M+KsiflrEXxPxkyP++oj/a8T/JOIfN4n9o7dF/ENR+fiIvzfiJ0T8+Ii/P+JvjfjfR/yPIv5PEf/9iH8q4r8d8RMj/tKIfz7iL4r4KRE/POKnRfzQiJ8e8adE/MyIPy7iZ0V8v4ifE/E9I35exHeO+MUR3zril0V8s4hfGfGNIr4w4nMifn3Ep0d8ccSbiC+J+OpoPrdH/K6IL4v4bRFfEfHFEV8dJPYpr4v4IOJXR7yJ9jQti/jUiF8U8RkRf4t7ttaRI0fu2R5X7spduSt3vy26clfuyo+Qe5vbyp5MGdBofvFIP/E31XtJFta9oKxjPPF3REri/76H/sv/gZ6NkJC6l3w1UZwYTxJxtxJkJMXWzc94AO+4mfthnxBHYhHnMIJEJXejwngSXbjn1YNzG7h7ZCcxBWbqFJ1EmkJuKXf5cog3cAL3ZEaQhpEjVgp362ZzN/NBvZv0ILkPuLuXy33GC+W7lN7I+ULu+oyUTTpDH9Wf6zjSHeTe5I5rYzlJriQ+ygTST8kNZvxi7n0+TAyMa0i3kJvOnbwm3PcaK3fKA6Q7yQ1B9wPrb6EemHyT9MD0/ZUeGH7j9BI/jPfSxcZYSLeor6H+QtsqjBtRwT3BMIpE2GqknE3vnblTXMq4M4my9kwkxTLkqsu4CSkS0h4TxohBj4RWv9LfkZuNng3RI6HVBDC4Eiwag9KbYHMHGN0QoRSimUDpHovm1XIK0XSK9XV96D+ifqD9Hah8B6rvgeI3KbWJHNgx5ADrjT3AenceYL0HDnG9Ow+xHgeKy4Hi7P5ndvTVumfxn1LyfwpZ/GIV/mZXl1+i6ocR2PBmjWzNvENGJer6c/190f4OJJXogVp03iEk4/pz/X3B/hphhblYY32ssi7WmY2VZtn/mP79f6W27eULHitT5SCOribPbJVpcj3fPpfpvUSRzNXNwcekzUEu3L18N+1E6TTZKnmmq/mi9X/l3VH9v7T/7/VHpnxRnb8qa/AXW4vz+D+kCc91hC2a1hgV6xeVvli/qAZNa5AMlM8oje0n7sA+a/8fDmwPIlwFAgA=";
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+}
+
+async function gunzipBase64(b64) {
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const ds = new DecompressionStream("gzip");
+  const stream = new Blob([u8]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function buildGeometry(rawBytes) {
+  const dv = new DataView(rawBytes.buffer, rawBytes.byteOffset, rawBytes.byteLength);
+  let off = 0;
+  const toI16 = (u) => (u << 16) >> 16;
+  const meshes = [];
+  for (const meta of PARTS_META) {
+    const nv = meta.nv, nt = meta.nt;
+    const verts = new Float32Array(nv * 3);
+    for (let axis = 0; axis < 3; axis++) {
+      let prev = 0;
+      for (let i = 0; i < nv; i++) {
+        prev = (prev + dv.getUint16(off, true)) & 0xFFFF;
+        off += 2;
+        verts[i * 3 + axis] = toI16(prev) / 500.0;
+      }
+    }
+    const tris = new Uint16Array(nt * 3);
+    let pa = 0;
+    for (let i = 0; i < nt; i++) {
+      pa = (pa + dv.getUint16(off, true)) & 0xFFFF;
+      off += 2;
+      tris[i * 3] = pa;
+    }
+    for (let i = 0; i < nt; i++) {
+      tris[i * 3 + 1] = (tris[i * 3] + dv.getUint16(off, true)) & 0xFFFF;
+      off += 2;
+    }
+    for (let i = 0; i < nt; i++) {
+      tris[i * 3 + 2] = (tris[i * 3] + dv.getUint16(off, true)) & 0xFFFF;
+      off += 2;
+    }
+
+    // Build positions & normals (flat CNC normals or smooth Phong normals)
+    const pos = new Float32Array(nt * 9);
+    const nrm = new Float32Array(nt * 9);
+    let smoothN = null;
+    if (!meta.flat) {
+      smoothN = new Float32Array(nv * 3);
+      for (let t = 0; t < nt; t++) {
+        const i0 = tris[t * 3], i1 = tris[t * 3 + 1], i2 = tris[t * 3 + 2];
+        const ax = verts[i0*3], ay = verts[i0*3+1], az = verts[i0*3+2];
+        const bx = verts[i1*3] - ax, by = verts[i1*3+1] - ay, bz = verts[i1*3+2] - az;
+        const cx = verts[i2*3] - ax, cy = verts[i2*3+1] - ay, cz = verts[i2*3+2] - az;
+        const nx = by*cz - bz*cy, ny = bz*cx - bx*cz, nz = bx*cy - by*cx;
+        smoothN[i0*3] += nx; smoothN[i0*3+1] += ny; smoothN[i0*3+2] += nz;
+        smoothN[i1*3] += nx; smoothN[i1*3+1] += ny; smoothN[i1*3+2] += nz;
+        smoothN[i2*3] += nx; smoothN[i2*3+1] += ny; smoothN[i2*3+2] += nz;
+      }
+      for (let i = 0; i < nv; i++) {
+        const x = smoothN[i*3], y = smoothN[i*3+1], z = smoothN[i*3+2];
+        const l = Math.hypot(x, y, z) || 1;
+        smoothN[i*3] = x/l; smoothN[i*3+1] = y/l; smoothN[i*3+2] = z/l;
+      }
+    }
+
+    // Wireframe line pairs (3 edges per tri -> sample edges cleanly)
+    const wire = new Float32Array(nt * 18);
+    for (let t = 0; t < nt; t++) {
+      const i0 = tris[t * 3], i1 = tris[t * 3 + 1], i2 = tris[t * 3 + 2];
+      const ax = verts[i0*3], ay = verts[i0*3+1], az = verts[i0*3+2];
+      const bx = verts[i1*3], by = verts[i1*3+1], bz = verts[i1*3+2];
+      const cx = verts[i2*3], cy = verts[i2*3+1], cz = verts[i2*3+2];
+      const p = t * 9;
+      pos[p]=ax; pos[p+1]=ay; pos[p+2]=az;
+      pos[p+3]=bx; pos[p+4]=by; pos[p+5]=bz;
+      pos[p+6]=cx; pos[p+7]=cy; pos[p+8]=cz;
+      if (meta.flat) {
+        const ux = bx-ax, uy = by-ay, uz = bz-az;
+        const vx = cx-ax, vy = cy-ay, vz = cz-az;
+        let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+        const l = Math.hypot(nx, ny, nz) || 1;
+        nx /= l; ny /= l; nz /= l;
+        nrm[p]=nx; nrm[p+1]=ny; nrm[p+2]=nz;
+        nrm[p+3]=nx; nrm[p+4]=ny; nrm[p+5]=nz;
+        nrm[p+6]=nx; nrm[p+7]=ny; nrm[p+8]=nz;
+      } else {
+        nrm[p]=smoothN[i0*3]; nrm[p+1]=smoothN[i0*3+1]; nrm[p+2]=smoothN[i0*3+2];
+        nrm[p+3]=smoothN[i1*3]; nrm[p+4]=smoothN[i1*3+1]; nrm[p+5]=smoothN[i1*3+2];
+        nrm[p+6]=smoothN[i2*3]; nrm[p+7]=smoothN[i2*3+1]; nrm[p+8]=smoothN[i2*3+2];
+      }
+      const w = t * 18;
+      wire[w]=ax; wire[w+1]=ay; wire[w+2]=az; wire[w+3]=bx; wire[w+4]=by; wire[w+5]=bz;
+      wire[w+6]=bx; wire[w+7]=by; wire[w+8]=bz; wire[w+9]=cx; wire[w+10]=cy; wire[w+11]=cz;
+      wire[w+12]=cx; wire[w+13]=cy; wire[w+14]=cz; wire[w+15]=ax; wire[w+16]=ay; wire[w+17]=az;
+    }
+    meshes.push({ meta, pos, nrm, wire, count: nt * 3, wireCount: nt * 6, rgb: hexToRgb(meta.color) });
+  }
+  return meshes;
+}
+
+// Minimal 4x4 matrix helpers (column-major)
+function mat4Persp(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+}
+function mat4LookAt(eye, tgt, up) {
+  let zx = eye[0]-tgt[0], zy = eye[1]-tgt[1], zz = eye[2]-tgt[2];
+  let l = Math.hypot(zx, zy, zz) || 1; zx/=l; zy/=l; zz/=l;
+  let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+  l = Math.hypot(xx, xy, xz) || 1; xx/=l; xy/=l; xz/=l;
+  let yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+  return new Float32Array([
+    xx, yx, zx, 0,
+    xy, yy, zy, 0,
+    xz, yz, zz, 0,
+    -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+    -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+    -(zx*eye[0]+zy*eye[1]+zz*eye[2]),
+    1
+  ]);
+}
+function mat4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++)
+    for (let r = 0; r < 4; r++)
+      o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+  return o;
+}
+function mat4Model(tx, ty, tz, spinPivot, angle) {
+  if (!spinPivot || Math.abs(angle) < 1e-6) {
+    return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, tx,ty,tz,1]);
+  }
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const px = spinPivot[0], py = spinPivot[1];
+  const rx = px - (px * c - py * s) + tx;
+  const ry = py - (px * s + py * c) + ty;
+  return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, rx,ry,tz,1]);
+}
+
+const VS = `
+attribute vec3 aPos;
+attribute vec3 aNrm;
+uniform mat4 uVP;
+uniform mat4 uModel;
+varying vec3 vWorldPos;
+varying vec3 vWorldNrm;
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vWorldNrm = mat3(uModel) * aNrm;
+  gl_Position = uVP * wp;
+}`;
+
+const FS = `
+precision mediump float;
+varying vec3 vWorldPos;
+varying vec3 vWorldNrm;
+uniform vec3 uCamPos;
+uniform vec3 uColor;
+uniform float uMetal;
+uniform float uRough;
+uniform float uAlpha;
+uniform float uWire;
+uniform float uLightMode;
+void main() {
+  if (uWire > 0.5) {
+    gl_FragColor = vec4(uColor, uAlpha);
+    return;
+  }
+  vec3 N = normalize(vWorldNrm);
+  if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCamPos - vWorldPos);
+
+  vec3 L1 = normalize(vec3(26.0, -28.0, 42.0));
+  vec3 L2 = normalize(vec3(-34.0, 22.0, 24.0));
+  vec3 L3 = normalize(vec3(6.0, 34.0, -14.0));
+
+  float d1 = max(dot(N, L1), 0.0);
+  float d2 = max(dot(N, L2), 0.0);
+  float d3 = max(dot(N, L3), 0.0);
+
+  vec3 H1 = normalize(L1 + V);
+  vec3 H2 = normalize(L2 + V);
+  float shininess = mix(110.0, 14.0, uRough);
+  float s1 = pow(max(dot(N, H1), 0.0), shininess);
+  float s2 = pow(max(dot(N, H2), 0.0), shininess * 0.6);
+
+  float ndv = max(dot(N, V), 0.0);
+  float fresnel = pow(1.0 - ndv, 3.2);
+
+  // Studio environment gradient reflection approximation
+  vec3 R = reflect(-V, N);
+  float envBand = smoothstep(-0.35, 0.75, R.z) * 0.55 + smoothstep(0.55, 0.92, abs(R.x * 0.7 + R.y * 0.7)) * 0.45;
+  vec3 envCol = mix(vec3(0.10, 0.14, 0.22), vec3(0.95, 0.97, 1.0), envBand);
+  if (uLightMode > 0.5) envCol = mix(vec3(0.28, 0.34, 0.44), vec3(1.0, 0.99, 0.97), envBand);
+
+  vec3 warmKey = vec3(1.00, 0.95, 0.86);
+  vec3 coolFill = vec3(0.62, 0.80, 1.00);
+  vec3 rimTint = vec3(0.42, 0.78, 1.00);
+
+  vec3 diffuse = uColor * (1.0 - uMetal * 0.52) * (0.24 + d1 * 0.82 * warmKey + d2 * 0.38 * coolFill + d3 * 0.18 * rimTint);
+  vec3 specTint = mix(vec3(1.0), uColor * 1.15, uMetal);
+  vec3 specular = specTint * (s1 * 0.95 * warmKey + s2 * 0.40 * coolFill);
+  vec3 metallicRefl = mix(vec3(0.08), uColor, uMetal) * envCol * (0.34 + 0.52 * uMetal);
+  vec3 rim = rimTint * fresnel * (0.28 + 0.30 * uMetal);
+
+  vec3 col = diffuse + specular + metallicRefl + rim;
+  col = col / (col + vec3(0.85)); // gentle filmic roll-off
+  col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 1.12));
+  gl_FragColor = vec4(col, uAlpha);
+}`;
+
+async function init() {
+  const canvas = document.getElementById("glCanvas");
+  const gl = canvas.getContext("webgl", { antialias: true, alpha: false, preserveDrawingBuffer: false });
+  const statsEl = document.getElementById("hudStats");
+  const infoEl = document.getElementById("partInfo");
+  const selEl = document.getElementById("partSel");
+  const expEl = document.getElementById("explode");
+  const expVal = document.getElementById("explodeVal");
+  const btnSpin = document.getElementById("btnSpin");
+  const btnWire = document.getElementById("btnWire");
+  const btnReset = document.getElementById("btnReset");
+
+  for (const p of PARTS_META) {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.name;
+    selEl.appendChild(opt);
+  }
+
+  if (!gl) {
+    statsEl.textContent = "当前环境不支持 WebGL";
+    return;
+  }
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const aPos = gl.getAttribLocation(prog, "aPos");
+  const aNrm = gl.getAttribLocation(prog, "aNrm");
+  const uVP = gl.getUniformLocation(prog, "uVP");
+  const uModel = gl.getUniformLocation(prog, "uModel");
+  const uCamPos = gl.getUniformLocation(prog, "uCamPos");
+  const uColor = gl.getUniformLocation(prog, "uColor");
+  const uMetal = gl.getUniformLocation(prog, "uMetal");
+  const uRough = gl.getUniformLocation(prog, "uRough");
+  const uAlpha = gl.getUniformLocation(prog, "uAlpha");
+  const uWire = gl.getUniformLocation(prog, "uWire");
+  const uLightMode = gl.getUniformLocation(prog, "uLightMode");
+
+  const rawBytes = await gunzipBase64(MESH_GZ_B64);
+  const meshes = buildGeometry(rawBytes);
+
+  for (const m of meshes) {
+    m.posBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
+
+    m.nrmBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.nrmBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, m.nrm, gl.STATIC_DRAW);
+
+    m.wireBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.wireBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, m.wire, gl.STATIC_DRAW);
+  }
+
+  let yaw = 0.56, pitch = 0.68, dist = 48.0;
+  let explode = 0.0;
+  let running = true;
+  let wireframe = false;
+  let focusPart = "all";
+  let dragging = false, lastX = 0, lastY = 0;
+  let animTime = 0, lastFrame = performance.now();
+
+  const updateInfo = () => {
+    if (focusPart === "all") {
+      infoEl.textContent = "拖拽旋转 · 滚轮缩放 · 12 部件全部由 sculta-reins L3+ 实机生成";
+      statsEl.textContent = "7,366 顶点 · 14,708 三角面 (高精版 176k 面 / 97 ms)";
+    } else {
+      const p = PARTS_META.find((x) => x.id === focusPart);
+      if (p) {
+        infoEl.textContent = `${p.name} — $ ${p.cmd}`;
+        statsEl.textContent = `预览 ${p.nv}v/${p.nt}t · 高精 ${p.hnv.toLocaleString()}v/${p.hnt.toLocaleString()}t`;
+      }
+    }
+  };
+  updateInfo();
+
+  expEl.addEventListener("input", () => {
+    explode = Number(expEl.value) / 100.0;
+    expVal.textContent = `${expEl.value}%`;
+  });
+  selEl.addEventListener("change", () => {
+    focusPart = selEl.value;
+    updateInfo();
+  });
+  btnSpin.addEventListener("click", () => {
+    running = !running;
+    btnSpin.textContent = running ? "运转: 开" : "运转: 停";
+    btnSpin.className = running
+      ? "px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs cursor-pointer transition-opacity hover:opacity-90"
+      : "px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs cursor-pointer hover:bg-[var(--accent)]";
+  });
+  btnWire.addEventListener("click", () => {
+    wireframe = !wireframe;
+    btnWire.className = wireframe
+      ? "px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs cursor-pointer"
+      : "px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs cursor-pointer hover:bg-[var(--accent)]";
+  });
+  btnReset.addEventListener("click", () => {
+    yaw = 0.56; pitch = 0.68; dist = 48.0;
+    explode = 0; expEl.value = "0"; expVal.textContent = "0%";
+    focusPart = "all"; selEl.value = "all"; updateInfo();
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    yaw -= dx * 0.009;
+    pitch = Math.max(-1.42, Math.min(1.48, pitch + dy * 0.009));
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointercancel", () => { dragging = false; });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    dist = Math.max(22, Math.min(95, dist * (1 + e.deltaY * 0.001)));
+  }, { passive: false });
+
+  function isLightTheme() {
+    if (document.documentElement.classList.contains("light")) return true;
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+    return bg.startsWith("#f") || bg.startsWith("#e") || bg.startsWith("#d") || bg.includes("255, 255");
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener("resize", resize);
+  window.addEventListener("themechange", () => {});
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.enableVertexAttribArray(aPos);
+
+  function render(now) {
+    resize();
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (running) {
+      animTime += dt;
+      if (!dragging) yaw += dt * 0.18;
+    }
+
+    const light = isLightTheme();
+    if (light) {
+      gl.clearColor(0.945, 0.953, 0.972, 1.0);
+    } else {
+      gl.clearColor(0.055, 0.075, 0.115, 1.0);
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const camZ = dist * Math.sin(pitch);
+    const camR = dist * Math.cos(pitch);
+    const cam = [camR * Math.sin(yaw), -camR * Math.cos(yaw), camZ + 1.4];
+    const tgt = [0, 0, 1.4 + explode * 1.4];
+    const vp = mat4Mul(mat4Persp(0.68, aspect, 0.5, 300.0), mat4LookAt(cam, tgt, [0, 0, 1]));
+
+    gl.uniformMatrix4fv(uVP, false, vp);
+    gl.uniform3fv(uCamPos, cam);
+    gl.uniform1f(uLightMode, light ? 1.0 : 0.0);
+
+    // Draw opaque focused parts first, then dimmed parts if isolating
+    const ordered = focusPart === "all"
+      ? meshes
+      : [...meshes.filter((m) => m.meta.id === focusPart), ...meshes.filter((m) => m.meta.id !== focusPart)];
+
+    for (const m of ordered) {
+      const dimmed = focusPart !== "all" && m.meta.id !== focusPart;
+      const ex = m.meta.exp[0] * explode;
+      const ey = m.meta.exp[1] * explode;
+      const ez = m.meta.exp[2] * explode;
+      let ang = 0;
+      if (m.meta.spin) {
+        ang = m.meta.spin[3]
+          ? Math.sin(animTime * 4.2) * m.meta.spin[2]
+          : animTime * m.meta.spin[2];
+      }
+      const model = mat4Model(ex, ey, ez, m.meta.spin, ang);
+      gl.uniformMatrix4fv(uModel, false, model);
+      gl.depthMask(!dimmed);
+
+      if (wireframe) {
+        gl.disableVertexAttribArray(aNrm);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.wireBuf);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform1f(uWire, 1.0);
+        gl.uniform3fv(uColor, dimmed ? [0.45, 0.5, 0.58] : m.rgb);
+        gl.uniform1f(uAlpha, dimmed ? 0.14 : 0.92);
+        gl.drawArrays(gl.LINES, 0, m.wireCount);
+      } else {
+        gl.enableVertexAttribArray(aNrm);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.posBuf);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.nrmBuf);
+        gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform1f(uWire, 0.0);
+        gl.uniform3fv(uColor, m.rgb);
+        gl.uniform1f(uMetal, m.meta.metal);
+        gl.uniform1f(uRough, m.meta.rough);
+        gl.uniform1f(uAlpha, dimmed ? 0.14 : 1.0);
+        gl.drawArrays(gl.TRIANGLES, 0, m.count);
+      }
+    }
+    gl.depthMask(true);
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+}
+
+init();
+</script>
+</body>
+</html>

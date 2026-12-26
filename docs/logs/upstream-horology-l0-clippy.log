@@ -1,0 +1,140 @@
+﻿rustup :     Checking upstream-sculta-audit v0.1.0 (C:\Users\Admin\Desktop\workspace\sculta-reins-bench\build\upstream-
+l0-audit)
+At line:54 char:12
++ $outHoro = rustup run 1.100.1-x86_64-pc-windows-msvc cargo clippy --b ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Checking up...tream-l0-audit):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src\bin\sculta_horology.rs:17:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:18:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:22:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:26:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:32:21: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:34:17: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:34:53: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:34:58: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:36:17: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:36:50: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:36:55: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:38:27: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:38:32: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:38:37: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:38:42: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:44:9: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:55:5: error: usage of `process::exit`
+src\bin\sculta_horology.rs:58:37: error: strict comparison of `f32` or `f64`: help: consider comparing them within some
+ margin of error: `((n as usize) as f64 - n).abs() > error_margin`
+src\bin\sculta_horology.rs:58:37: error: casting `f64` to `usize` may truncate the value
+src\bin\sculta_horology.rs:58:37: error: casting `f64` to `usize` may lose the sign of the value
+src\bin\sculta_horology.rs:59:5: error: casting `f64` to `usize` may truncate the value
+src\bin\sculta_horology.rs:59:5: error: casting `f64` to `usize` may lose the sign of the value
+src\bin\sculta_horology.rs:62:30: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:68:16: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:69:13: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:80:18: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:80:24: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:81:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:88:16: error: indexing may panic
+src\bin\sculta_horology.rs:89:16: error: indexing may panic
+src\bin\sculta_horology.rs:90:22: error: indexing may panic
+src\bin\sculta_horology.rs:90:27: error: indexing may panic
+src\bin\sculta_horology.rs:90:32: error: indexing may panic
+src\bin\sculta_horology.rs:90:37: error: indexing may panic
+src\bin\sculta_horology.rs:91:15: error: casting `f64` to `usize` may truncate the value
+src\bin\sculta_horology.rs:91:15: error: casting `f64` to `usize` may lose the sign of the value
+src\bin\sculta_horology.rs:91:15: error: indexing may panic
+src\bin\sculta_horology.rs:92:15: error: indexing may panic
+src\bin\sculta_horology.rs:95:14: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:109:13: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:111:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:120:16: error: indexing may panic
+src\bin\sculta_horology.rs:121:16: error: indexing may panic
+src\bin\sculta_horology.rs:122:37: error: indexing may panic
+src\bin\sculta_horology.rs:122:42: error: indexing may panic
+src\bin\sculta_horology.rs:122:47: error: indexing may panic
+src\bin\sculta_horology.rs:122:52: error: indexing may panic
+src\bin\sculta_horology.rs:122:57: error: indexing may panic
+src\bin\sculta_horology.rs:122:62: error: indexing may panic
+src\bin\sculta_horology.rs:124:14: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:128:53: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:135:30: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:142:13: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:144:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:153:20: error: indexing may panic
+src\bin\sculta_horology.rs:154:16: error: indexing may panic
+src\bin\sculta_horology.rs:155:26: error: indexing may panic
+src\bin\sculta_horology.rs:155:31: error: indexing may panic
+src\bin\sculta_horology.rs:155:36: error: indexing may panic
+src\bin\sculta_horology.rs:155:41: error: indexing may panic
+src\bin\sculta_horology.rs:165:14: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:166:11: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:179:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:182:15: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:184:19: error: indexing may panic
+src\bin\sculta_horology.rs:186:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:193:27: error: indexing may panic
+src\bin\sculta_horology.rs:193:33: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:194:24: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:205:13: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:207:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:216:16: error: indexing may panic
+src\bin\sculta_horology.rs:217:16: error: indexing may panic
+src\bin\sculta_horology.rs:218:11: error: indexing may panic
+src\bin\sculta_horology.rs:219:17: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:220:19: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:226:21: error: indexing may panic
+src\bin\sculta_horology.rs:226:28: error: indexing may panic
+src\bin\sculta_horology.rs:228:19: error: indexing may panic
+src\bin\sculta_horology.rs:228:27: error: indexing may panic
+src\bin\sculta_horology.rs:228:32: error: indexing may panic
+src\bin\sculta_horology.rs:229:23: error: indexing may panic
+src\bin\sculta_horology.rs:229:28: error: indexing may panic
+src\bin\sculta_horology.rs:230:38: error: indexing may panic
+src\bin\sculta_horology.rs:230:55: error: indexing may panic
+src\bin\sculta_horology.rs:230:64: error: indexing may panic
+src\bin\sculta_horology.rs:230:69: error: indexing may panic
+src\bin\sculta_horology.rs:236:36: error: indexing may panic
+src\bin\sculta_horology.rs:236:38: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:236:43: error: indexing may panic
+src\bin\sculta_horology.rs:236:45: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:236:50: error: indexing may panic
+src\bin\sculta_horology.rs:236:52: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:236:57: error: indexing may panic
+src\bin\sculta_horology.rs:236:59: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:237:17: error: indexing may panic
+src\bin\sculta_horology.rs:238:17: error: indexing may panic
+src\bin\sculta_horology.rs:239:17: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:241:23: error: indexing may panic
+src\bin\sculta_horology.rs:241:37: error: indexing may panic
+src\bin\sculta_horology.rs:241:47: error: indexing may panic
+src\bin\sculta_horology.rs:242:23: error: indexing may panic
+src\bin\sculta_horology.rs:242:37: error: indexing may panic
+src\bin\sculta_horology.rs:242:47: error: indexing may panic
+src\bin\sculta_horology.rs:255:13: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:258:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:265:18: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:265:30: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:266:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:269:14: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:269:26: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:275:21: warning: manual implementation of `.is_multiple_of()`: help: replace with: `v.len().
+is_multiple_of(2)`
+src\bin\sculta_horology.rs:276:16: error: indexing may panic
+src\bin\sculta_horology.rs:277:14: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:281:20: error: indexing may panic
+src\bin\sculta_horology.rs:281:22: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:281:29: error: indexing may panic
+src\bin\sculta_horology.rs:281:31: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:287:13: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:289:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:294:18: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:294:24: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:295:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:302:34: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:305:20: error: used `unwrap()` on a `Result` value
+src\bin\sculta_horology.rs:305:20: error: indexing may panic
+src\bin\sculta_horology.rs:308:9: error: arithmetic operation that can potentially result in unexpected side-effects
+src\bin\sculta_horology.rs:311:11: error: indexing may panic
+warning: `upstream-sculta-audit` (bin "sculta_horology") generated 1 warning
+error: could not compile `upstream-sculta-audit` (bin "sculta_horology") due to 127 previous errors; 1 warning emitted

@@ -1,0 +1,90 @@
+{
+  "broken_pipe_torus_hi": {
+    "description": "Pipe `torus 8 2 256 128` (~2.5 MB) to consumer closing stdout after 64 bytes",
+    "sculta_rattle": {
+      "exit_code": 101,
+      "panicked": true,
+      "stderr_head": [
+        "thread 'main' (22812) panicked at C:\\Users\\Admin\\Desktop\\workspace\\sculta-reins-bench\\build\\win\\sculta_rattle_main.rs:35:51:",
+        "called `Result::unwrap()` on an `Err` value: Os { code: 232, kind: BrokenPipe, message: \"\u7ba1\u9053\u6b63\u5728\u88ab\u5173\u95ed\u3002\" }",
+        "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+      ]
+    },
+    "sculta_reins": {
+      "exit_code": 0,
+      "panicked": false,
+      "stderr_head": []
+    }
+  },
+  "horology_non_numeric_arg": {
+    "description": "Pass non-numeric token `abc` to `horology turn`",
+    "sculta_rattle": {
+      "exit_code": 101,
+      "stdout_bytes": 0,
+      "panicked": true,
+      "stderr_head": [
+        "thread 'main' (5392) panicked at C:\\Users\\Admin\\Desktop\\workspace\\sculta-reins-bench\\build\\win\\horology.rs:305:36:",
+        "called `Result::unwrap()` on an `Err` value: ParseFloatError { kind: Invalid }"
+      ]
+    },
+    "sculta_reins": {
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "panicked": false,
+      "stderr_head": [
+        "meridian: invalid profile or station count"
+      ]
+    }
+  },
+  "horology_negative_dents": {
+    "description": "Pass negative flute count `-5` to `horology turn` (upstream casts `-5.0 as usize == 0`)",
+    "sculta_rattle": {
+      "exit_code": 0,
+      "stdout_bytes": 37943,
+      "panicked": false,
+      "stderr_head": []
+    },
+    "sculta_reins": {
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "panicked": false,
+      "stderr_head": [
+        "meridian: invalid profile or station count"
+      ]
+    }
+  },
+  "horology_fractional_dents": {
+    "description": "Pass fractional flute count `3.9` to `horology turn` (upstream truncates silently to 3)",
+    "sculta_rattle": {
+      "exit_code": 0,
+      "stdout_bytes": 37969,
+      "panicked": false,
+      "stderr_head": []
+    },
+    "sculta_reins": {
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "panicked": false,
+      "stderr_head": [
+        "meridian: invalid profile or station count"
+      ]
+    }
+  },
+  "horology_negative_rose_depth": {
+    "description": "Pass negative engraving depth `-0.5` to `horology rose` (upstream silently inverts relief)",
+    "sculta_rattle": {
+      "exit_code": 0,
+      "stdout_bytes": 36550,
+      "panicked": false,
+      "stderr_head": []
+    },
+    "sculta_reins": {
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "panicked": false,
+      "stderr_head": [
+        "meridian: invalid profile or station count"
+      ]
+    }
+  }
+}

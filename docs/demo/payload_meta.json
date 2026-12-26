@@ -1,0 +1,245 @@
+{
+  "viewer_verts": 7366,
+  "viewer_tris": 14708,
+  "hires_verts": 88122,
+  "hires_tris": 176220,
+  "viewer_gen_ms": 83.44,
+  "hires_gen_ms": 97.37,
+  "raw_bin_bytes": 132444,
+  "gz_bytes": 10241,
+  "b64_len": 13656,
+  "parts": [
+    {
+      "id": "case_back",
+      "name": "精钢斜切表底",
+      "cmd": "sculta-reins cone 18.8 16.4 1.6 256",
+      "color": "#64748b",
+      "metal": 0.85,
+      "rough": 0.32,
+      "nv": 98,
+      "nt": 192,
+      "hires_nv": 514,
+      "hires_nt": 1024,
+      "explode": [
+        0.0,
+        0.0,
+        -7.0
+      ],
+      "spin": null
+    },
+    {
+      "id": "case_mid",
+      "name": "表壳外筒中框",
+      "cmd": "sculta-reins pipe 18.8 17.3 5.0 256",
+      "color": "#cbd5e1",
+      "metal": 0.9,
+      "rough": 0.24,
+      "nv": 192,
+      "nt": 384,
+      "hires_nv": 1024,
+      "hires_nt": 2048,
+      "explode": [
+        0.0,
+        0.0,
+        -3.5
+      ],
+      "spin": null
+    },
+    {
+      "id": "rose_dial",
+      "name": "机刻玫瑰扭索表盘",
+      "cmd": "sculta-horology-reins rose 256 64 15.0 2.0 ...",
+      "color": "#d4a373",
+      "metal": 0.78,
+      "rough": 0.3,
+      "nv": 960,
+      "nt": 1920,
+      "hires_nv": 17152,
+      "hires_nt": 34304,
+      "explode": [
+        0.0,
+        0.0,
+        -1.2
+      ],
+      "spin": null
+    },
+    {
+      "id": "inner_ring",
+      "name": "玫瑰金刻度内圈",
+      "cmd": "sculta-reins torus 15.3 0.58 192 48",
+      "color": "#e09f6d",
+      "metal": 0.88,
+      "rough": 0.22,
+      "nv": 480,
+      "nt": 960,
+      "hires_nv": 9216,
+      "hires_nt": 18432,
+      "explode": [
+        0.0,
+        0.0,
+        1.6
+      ],
+      "spin": null
+    },
+    {
+      "id": "fluted_bezel",
+      "name": "36 槽纹精钢表圈",
+      "cmd": "sculta-horology-reins turn 576 8 18.6 15.0 ...",
+      "color": "#e2e8f0",
+      "metal": 0.94,
+      "rough": 0.18,
+      "nv": 864,
+      "nt": 1728,
+      "hires_nv": 20736,
+      "hires_nt": 41472,
+      "explode": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "spin": null
+    },
+    {
+      "id": "main_gear",
+      "name": "36 齿渐开线主轮",
+      "cmd": "sculta-horology-reins gear 36 8 0.32 2.5 ...",
+      "color": "#eab308",
+      "metal": 0.88,
+      "rough": 0.24,
+      "nv": 2304,
+      "nt": 4608,
+      "hires_nv": 6336,
+      "hires_nt": 12672,
+      "explode": [
+        0.0,
+        0.0,
+        2.5
+      ],
+      "spin": [
+        -3.8,
+        2.2,
+        1.0
+      ]
+    },
+    {
+      "id": "pinion_gear",
+      "name": "18 齿啮合小轮",
+      "cmd": "sculta-horology-reins gear 18 8 0.32 1.0 ...",
+      "color": "#60a5fa",
+      "metal": 0.85,
+      "rough": 0.22,
+      "nv": 1152,
+      "nt": 2304,
+      "hires_nv": 3168,
+      "hires_nt": 6336,
+      "explode": [
+        0.0,
+        0.0,
+        3.4
+      ],
+      "spin": [
+        4.1439,
+        -1.3475,
+        -2.0
+      ]
+    },
+    {
+      "id": "hairspring",
+      "name": "阿基米德蓝钢游丝",
+      "cmd": "sculta-horology-reins arc 512 8 0.12 1.2 ...",
+      "color": "#3b82f6",
+      "metal": 0.9,
+      "rough": 0.16,
+      "nv": 778,
+      "nt": 1552,
+      "hires_nv": 18470,
+      "hires_nt": 36936,
+      "explode": [
+        0.0,
+        0.0,
+        6.2
+      ],
+      "spin": [
+        4.1439,
+        -1.3475,
+        0.35
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "贝塞尔雕塑表桥",
+      "cmd": "sculta-horology-reins beam 256 8 0.10 -12.5 ...",
+      "color": "#94a3b8",
+      "metal": 0.92,
+      "rough": 0.22,
+      "nv": 298,
+      "nt": 592,
+      "hires_nv": 9254,
+      "hires_nt": 18504,
+      "explode": [
+        0.0,
+        0.0,
+        8.4
+      ],
+      "spin": null
+    },
+    {
+      "id": "sword_hand",
+      "name": "菱形拉伸指针 (extrude)",
+      "cmd": "sculta-reins extrude 0.30 -2.2 0.0 0.0 ...",
+      "color": "#f8fafc",
+      "metal": 0.95,
+      "rough": 0.14,
+      "nv": 8,
+      "nt": 12,
+      "hires_nv": 8,
+      "hires_nt": 12,
+      "explode": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "spin": [
+        -3.8,
+        2.2,
+        0.25
+      ]
+    },
+    {
+      "id": "ruby_jewel",
+      "name": "中心红宝石轴承",
+      "cmd": "sculta-reins sphere 0.95 64 32",
+      "color": "#f43f5e",
+      "metal": 0.35,
+      "rough": 0.1,
+      "nv": 182,
+      "nt": 360,
+      "hires_nv": 1986,
+      "hires_nt": 3968,
+      "explode": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "spin": null
+    },
+    {
+      "id": "crown",
+      "name": "三点位精雕表冠",
+      "cmd": "sculta-reins cyl 2.3 3.0 128",
+      "color": "#f59e0b",
+      "metal": 0.9,
+      "rough": 0.2,
+      "nv": 50,
+      "nt": 96,
+      "hires_nv": 258,
+      "hires_nt": 512,
+      "explode": [
+        3.6,
+        0.0,
+        0.0
+      ],
+      "spin": null
+    }
+  ]
+}

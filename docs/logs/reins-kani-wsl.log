@@ -1,0 +1,146 @@
+[reins L2] Auditing Kani function-contract & harness coverage (1 L2+ crate(s))...
+  OK (sculta-parse [L2]: 13/13 `pub fn` contracted & proved [100.0% >= 100.0%], 13 Kani harness(es))
+[reins L2] Running Kani formal verifier (`cargo kani -Z function-contracts`)...
+  Verifying `sculta-parse` with `cargo kani -Z function-contracts -Z stubbing -j 4 --package sculta-parse --tests --cbmc-args --object-bits 11`...
+Kani Rust Verifier 0.69.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling syn v2.0.119
+   Compiling reins-contracts-macros v0.2.2 (/home/fy/sculta-reins-wsl/crates/reins-contracts-macros)
+   Compiling reins-contracts v0.2.2 (/home/fy/sculta-reins-wsl/crates/reins-contracts)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+   Compiling sculta-parse v0.2.2 (/home/fy/sculta-reins-wsl/crates/sculta-parse)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `test` profile [unoptimized + full debuginfo] target(s) in 4.54s
+Thread 3: Checking harness kani_proofs::verify_validate_torus_dims...
+Thread 0: Checking harness kani_proofs::verify_validate_horology_size...
+Thread 2: Checking harness kani_proofs::verify_validate_sweep_counts...
+Thread 3: 
+Thread 3: VERIFICATION RESULT:
+Thread 3:  ** 0 of 213 failed (1 unreachable)
+Thread 3: 
+Thread 3: VERIFICATION:- SUCCESSFUL
+Thread 3: Verification Time: 0.15486012s
+
+Thread 0: 
+Thread 0: VERIFICATION RESULT:
+Thread 0:  ** 0 of 178 failed (2 unreachable)
+Thread 0: 
+Thread 0: VERIFICATION:- SUCCESSFUL
+Thread 0: Verification Time: 0.27131447s
+
+Thread 3: Checking harness kani_proofs::verify_validate_pipe_dims...
+Thread 0: Checking harness kani_proofs::verify_validate_horology_grid_budget...
+Thread 3: 
+Thread 3: VERIFICATION RESULT:
+Thread 3:  ** 0 of 234 failed (1 unreachable)
+Thread 3: 
+Thread 3: VERIFICATION:- SUCCESSFUL
+Thread 3: Verification Time: 0.21584873s
+
+Thread 3: Checking harness kani_proofs::verify_validate_cone_radii...
+Thread 3: 
+Thread 3: VERIFICATION RESULT:
+Thread 3:  ** 0 of 122 failed (1 unreachable)
+Thread 3: 
+Thread 3: VERIFICATION:- SUCCESSFUL
+Thread 3: Verification Time: 0.06246272s
+
+Thread 3: Checking harness kani_proofs::verify_validate_positive_dim...
+Thread 3: 
+Thread 3: VERIFICATION RESULT:
+Thread 3:  ** 0 of 122 failed (1 unreachable)
+Thread 3: 
+Thread 3: VERIFICATION:- SUCCESSFUL
+Thread 3: Verification Time: 0.052794155s
+
+Thread 1: Checking harness kani_proofs::verify_validate_sweep_offsets...
+Thread 3: Checking harness kani_proofs::verify_checked_sweep_top_index...
+Thread 3: 
+Thread 3: VERIFICATION RESULT:
+Thread 3:  ** 0 of 140 failed (2 unreachable)
+Thread 3: 
+Thread 3: VERIFICATION:- SUCCESSFUL
+Thread 3: Verification Time: 2.2226255s
+
+Thread 3: Checking harness kani_proofs::verify_validate_convex_polygon...
+Thread 2: 
+Thread 2: VERIFICATION RESULT:
+Thread 2:  ** 0 of 246 failed (1 unreachable)
+Thread 2: 
+Thread 2: VERIFICATION:- SUCCESSFUL
+Thread 2: Verification Time: 5.156565s
+
+Thread 0: 
+Thread 0: VERIFICATION RESULT:
+Thread 0:  ** 0 of 165 failed (1 unreachable)
+Thread 0: 
+Thread 0: VERIFICATION:- SUCCESSFUL
+Thread 0: Verification Time: 4.8269935s
+
+Thread 0: Checking harness kani_proofs::verify_check_vertex_budget...
+Thread 2: Checking harness kani_proofs::verify_clamp_segment_count...
+Thread 2: 
+Thread 2: VERIFICATION RESULT:
+Thread 2:  ** 0 of 179 failed (2 unreachable)
+Thread 2: 
+Thread 2: VERIFICATION:- SUCCESSFUL
+Thread 2: Verification Time: 0.19378115s
+
+Thread 2: Checking harness kani_proofs::verify_validate_horology_dents...
+Thread 2: 
+Thread 2: VERIFICATION RESULT:
+Thread 2:  ** 0 of 235 failed (2 unreachable)
+Thread 2: 
+Thread 2: VERIFICATION:- SUCCESSFUL
+Thread 2: Verification Time: 0.32627222s
+
+Thread 1: 
+Thread 1: VERIFICATION RESULT:
+Thread 1:  ** 0 of 673 failed (7 unreachable)
+Thread 1: 
+Thread 1: VERIFICATION:- SUCCESSFUL
+Thread 1: Verification Time: 7.549496s
+
+Thread 3: 
+Thread 3: VERIFICATION RESULT:
+Thread 3:  ** 0 of 614 failed (7 unreachable)
+Thread 3: 
+Thread 3: VERIFICATION:- SUCCESSFUL
+Thread 3: Verification Time: 4.283487s
+
+Thread 0: 
+Thread 0: VERIFICATION RESULT:
+Thread 0:  ** 0 of 141 failed (1 unreachable)
+Thread 0: 
+Thread 0: VERIFICATION:- SUCCESSFUL
+Thread 0: Verification Time: 5.157681s
+
+Manual Harness Summary:
+Complete - 13 successfully verified harnesses, 0 failures, 13 total.
+  OK (Kani function-contract proofs passed for 1 crate(s))
+
+L2 KANI FORMAL VERIFICATION PASSED.

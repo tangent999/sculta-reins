@@ -1,0 +1,20 @@
+[reins L1] Running source coverage gate (`cargo llvm-cov`)...
+  Measuring line & region coverage for `sculta-reins` [L1]...
+    src/bin/sculta_horology.rs                       lines   0.0% (0/3)  regions   0.0% (0/3)
+    src/horology.rs                                  lines  89.6% (403/450)  regions  82.7% (569/688)
+    src/lib.rs                                       lines  92.8% (321/346)  regions  83.8% (464/554)
+    src/main.rs                                      lines   0.0% (0/3)  regions   0.0% (0/3)
+    src/spec_cli.rs                                  lines  91.4% (32/35)  regions  93.2% (41/44)
+  OK (`sculta-reins`: lines 90.3% >= 85.0%, regions 83.1% >= 80.0%)
+  Measuring line & region coverage for `sculta-kernel` [L3]...
+    crates/sculta-kernel/src/dragonbox_kernel.rs     lines  93.3% (264/283)  regions  90.7% (399/440)
+    crates/sculta-kernel/src/dragonbox_tables.rs     lines 100.0% (12/12)  regions 100.0% (19/19)
+    crates/sculta-kernel/src/fmt_kernel.rs           lines 100.0% (116/116)  regions 100.0% (175/175)
+    crates/sculta-kernel/src/topology_kernel.rs      lines  96.9% (531/548)  regions  97.8% (773/790)
+  OK (`sculta-kernel`: lines 96.2% >= 85.0%, regions 95.9% >= 80.0%)
+  Measuring line & region coverage for `sculta-parse` [L2]...
+    crates/sculta-parse/src/lib.rs                   lines  95.7% (353/369)  regions  95.7% (598/625)
+    crates/sculta-parse/src/spec_parse.rs            lines  94.1% (80/85)  regions  93.6% (102/109)
+  OK (`sculta-parse`: lines 95.4% >= 85.0%, regions 95.4% >= 80.0%)
+
+L1 COVERAGE GATE PASSED.
