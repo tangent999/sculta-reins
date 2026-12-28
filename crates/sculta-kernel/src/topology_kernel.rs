@@ -893,7 +893,8 @@ impl VerifiedObjEmitter {
                     intervals <= avail_side / side_need_per,
             ;
         }
-        self.buf.ensure_spare(proved_add(7usize, intervals * side_need_per));
+        // Check total arithmetic above, reserve only the current bridge.
+        self.buf.ensure_spare(7usize);
         append_group_zero_check(&mut self.buf, b"side");
         let mut s: usize = 0usize;
         let mut a: usize = 1usize;
@@ -907,7 +908,7 @@ impl VerifiedObjEmitter {
                 stations * n <= MAX_VERTEX_BUDGET,
                 side_need_per == n * MAX_QUAD_LINE_BYTES,
                 self.buf@.len() >= orig_len,
-                self.buf@.len() + (intervals - s) * side_need_per <= self.buf.spec_cap(),
+                self.buf@.len() + (intervals - s) * side_need_per <= usize::MAX,
             decreases intervals - s,
         {
             proof {
@@ -925,6 +926,7 @@ impl VerifiedObjEmitter {
                         s < intervals,
                 ;
             }
+            self.buf.ensure_spare(side_need_per);
             let b: usize = proved_add(a, n);
             emit_bridge_zero_check(&mut self.buf, a, b, n, false, false);
             a = b;
@@ -1022,8 +1024,10 @@ impl VerifiedObjEmitter {
             ;
         }
         let ghost orig_len = self.buf@.len();
-        self.buf.ensure_spare(proved_add(g_overhead, rows * per_row));
+        // The 88-byte quad bound is conservative. Reserving all rows at once
+        // can double a buffer that already fits the actual decimal indices.
         if !repeat_group {
+            self.buf.ensure_spare(g_overhead);
             append_group_zero_check(&mut self.buf, group_name);
         }
         let mut j: usize = 0usize;
@@ -1036,7 +1040,7 @@ impl VerifiedObjEmitter {
                 g_overhead == group_name@.len() + 3,
                 per_row == g_overhead + n * MAX_QUAD_LINE_BYTES,
                 self.buf@.len() >= orig_len,
-                self.buf@.len() + (rows - j) * per_row <= self.buf.spec_cap(),
+                self.buf@.len() + (rows - j) * per_row <= usize::MAX,
             decreases rows - j,
         {
             let next_j: usize = proved_add(j, 1usize);
@@ -1052,6 +1056,7 @@ impl VerifiedObjEmitter {
                         0 <= wrap_j < rows,
                 ;
             }
+            self.buf.ensure_spare(per_row);
             if repeat_group {
                 append_group_zero_check(&mut self.buf, group_name);
             }
@@ -1101,7 +1106,6 @@ impl VerifiedObjEmitter {
             ;
         }
         let ghost orig_len = self.buf@.len();
-        self.buf.ensure_spare(proved_add(32usize, total_bridges * bridge_bytes));
         proof {
             assert(total_bridges * bridge_bytes == bridge_bytes + (n_intervals + 1) * bridge_bytes)
                 by (nonlinear_arith)
@@ -1109,6 +1113,8 @@ impl VerifiedObjEmitter {
                     total_bridges == n_intervals + 2,
             ;
         }
+        // Reserve both group headers ("g start" and "g rail") and the first cap.
+        self.buf.ensure_spare(proved_add(15usize, bridge_bytes));
         append_group_zero_check(&mut self.buf, b"start");
         emit_bridge_zero_check(&mut self.buf, 1usize, 2usize, section, true, false);
 
@@ -1123,7 +1129,7 @@ impl VerifiedObjEmitter {
                 rings * section <= MAX_VERTEX_BUDGET,
                 bridge_bytes == section * MAX_QUAD_LINE_BYTES,
                 self.buf@.len() >= orig_len,
-                self.buf@.len() + (n_intervals - i + 1) * bridge_bytes + 8 <= self.buf.spec_cap(),
+                self.buf@.len() + (n_intervals - i + 1) * bridge_bytes + 8 <= usize::MAX,
             decreases n_intervals - i,
         {
             proof {
@@ -1138,6 +1144,7 @@ impl VerifiedObjEmitter {
                         rings == n_intervals + 1,
                 ;
             }
+            self.buf.ensure_spare(bridge_bytes);
             let a: usize = proved_add(2usize, i * section);
             let b: usize = proved_add(a, section);
             emit_bridge_zero_check(&mut self.buf, a, b, section, false, false);
@@ -1151,6 +1158,7 @@ impl VerifiedObjEmitter {
                     rings == n_intervals + 1,
             ;
         }
+        self.buf.ensure_spare(proved_add(8usize, bridge_bytes));
         append_group_zero_check(&mut self.buf, b"end");
         let last_ring: usize = proved_add(2usize, n_intervals * section);
         let end_pole: usize = proved_add(last_ring, section);
