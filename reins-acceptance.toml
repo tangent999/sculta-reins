@@ -1,0 +1,135 @@
+# Sculta desktop acceptance. Literal LF-terminated OBJ records, reviewed before optimization.
+[[case]]
+id = "plate"
+requirement = "Preserve face order, winding, groups and all coordinates"
+bin = "sculta-reins"
+args = ["extrude", "4", "0", "0", "3", "0", "3", "2", "0", "2"]
+stdout = """
+v 0 0 0
+v 3 0 0
+v 3 2 0
+v 0 2 0
+v 0 0 4
+v 3 0 4
+v 3 2 4
+v 0 2 4
+g bottom
+f 1 3 2
+f 1 4 3
+g side
+f 1 2 6 5
+f 2 3 7 6
+f 3 4 8 7
+f 4 1 5 8
+g top
+f 5 6 7
+f 5 7 8
+"""
+stderr = ""
+max_ms = 5000
+
+[[case]]
+id = "over-budget"
+requirement = "Reject a torus with more than 8388608 vertices without printing a partial mesh"
+bin = "sculta-reins"
+args = ["torus", "2", "1", "4096", "4096"]
+exit = 2
+stdout = ""
+
+[[case]]
+id = "fractional-dents"
+requirement = "Do not silently truncate a non-integer flute count"
+bin = "sculta-horology-reins"
+args = ["turn", "64", "4", "18.6", "15", "2.2", "0.32", "3.9", "0.34"]
+exit = 2
+stdout = ""
+stderr = "meridian: invalid profile or station count\n"
+
+[[requirement]]
+id = "OBJ-01"
+title = "Export a 3 by 2 plate extruded to height 4"
+inputs = "Counterclockwise rectangle starting at the origin"
+errors = "Exit 0 without diagnostics"
+tolerance = "Exact bytes, 8 vertices, 8 faces, 3 ordered groups, LF endings"
+resources = "Small in-memory OBJ"
+performance = "5 s smoke limit including startup. Benchmark large meshes separately."
+cases = ["plate"]
+oracle = "Explicit vertex positions and face indices in plate"
+[requirement.zh]
+title = "把 3×2 矩形拉伸到高度 4"
+inputs = "从原点起，逆时针给出矩形四角"
+errors = "成功退出，错误输出为空"
+tolerance = "逐字节相同，8 个顶点、8 个面、3 个有序分组，使用 LF 换行"
+resources = "小模型，在内存中生成 OBJ"
+performance = "含启动耗时不超过 5 秒，仅检查能正常运行，大模型另行测速"
+
+[[requirement]]
+id = "OBJ-02"
+title = "Write decimal indices without leading zeroes"
+inputs = "Every usize, including zero and the platform maximum"
+errors = "All indices are representable"
+tolerance = "Exact decimal ASCII bytes according to spec_usize_digits"
+resources = "The public formatter allocates its result"
+performance = "No speed claim from a proof"
+proof = "sculta-kernel::exec::format_usize_obj"
+proof_scope = "Verus covers the integer formatter. This does not prove entire meshes or floating point geometry."
+[requirement.zh]
+title = "面索引按十进制输出，无多余前导零"
+inputs = "所有 usize 值，包括零和本机最大值"
+errors = "所有索引均可表示"
+tolerance = "与 spec_usize_digits 指定的十进制 ASCII 字节完全相同"
+resources = "公开格式化函数为结果分配内存"
+performance = "证明不承诺速度"
+proof_scope = "Verus 证明整数格式化函数，范围不包括整个网格或浮点几何。"
+
+[[requirement]]
+id = "SAFE-01"
+title = "Respect the vertex budget"
+inputs = "All ring and segment counts, with a 4096 by 4096 torus example"
+errors = "Over-budget example exits 2 with empty stdout"
+tolerance = "Success implies at least 3 segments and at most 8388608 grid vertices"
+resources = "Vertex count only, no peak memory claim"
+performance = "Reject before emitting geometry"
+cases = ["over-budget"]
+proof = "sculta-parse::proof_for_contract::check_vertex_budget::verify_check_vertex_budget"
+proof_scope = "Kani checks the success implication for two arbitrary usize values, not completeness or all CLI paths."
+[requirement.zh]
+title = "限制网格顶点数量"
+inputs = "任意环数和分段数，示例为 4096×4096 圆环"
+errors = "超限样例退出码为 2，不输出部分模型"
+tolerance = "预算判断成功时至少 3 段，网格顶点数不超过 8,388,608"
+resources = "只约束顶点数，不承诺峰值内存"
+performance = "在输出几何前拒绝超限输入"
+proof_scope = "Kani 检查两个任意 usize 输入下成功返回的必要条件，不保证接受所有合法输入，也不覆盖全部命令行路径。"
+
+[[requirement]]
+id = "WATCH-01"
+title = "Reject fractional flutes"
+inputs = "Meridian turn with 3.9 flutes"
+errors = "Exit 2, exact diagnostic, no OBJ bytes"
+tolerance = "Never truncate to 3"
+resources = "No partial mesh"
+performance = "No timing threshold"
+cases = ["fractional-dents"]
+[requirement.zh]
+title = "拒绝小数槽数"
+inputs = "手表表圈 turn，槽数为 3.9"
+errors = "退出码为 2，诊断文字须匹配，无 OBJ 输出"
+tolerance = "不能截断成 3"
+resources = "不输出半成品"
+performance = "不设时限"
+
+[[counterexample]]
+id = "truncated-plate"
+case = "plate"
+stdout = "v 0 0 0\n"
+
+[[counterexample]]
+id = "partial-invalid-obj"
+case = "over-budget"
+stdout = "v 0 0 0\n"
+
+[[counterexample]]
+id = "accepted-fraction"
+case = "fractional-dents"
+exit = 0
