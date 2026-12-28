@@ -17,6 +17,18 @@
 pub mod horology;
 pub mod spec_cli;
 
+// Six- and seven-digit OBJ indices and long coordinates often exceed
+// the small-mesh estimate. Reserve room up front to avoid copying the
+// entire output near the last bridge. This is a hint, never a size bound.
+fn mesh_capacity(vertices: usize, small_stride: usize) -> usize {
+    let stride = if vertices >= 100_000 {
+        96
+    } else {
+        small_stride
+    };
+    vertices.saturating_mul(stride)
+}
+
 use std::f64::consts::{PI, TAU};
 use std::ffi::OsString;
 use std::io::{self, Write};
@@ -145,7 +157,7 @@ fn emit_spin(profile: &[(f64, f64)], n: usize, closed: bool) -> Result<Vec<u8>, 
     }
 
     // Estimate final OBJ size to minimize buffer reallocations.
-    let est_bytes = plan.total_vertices().saturating_mul(84).saturating_add(256);
+    let est_bytes = mesh_capacity(plan.total_vertices(), 84).saturating_add(256);
     let mut emitter = VerifiedObjEmitter::with_capacity(est_bytes);
     let mut xy_bits = Vec::with_capacity(n.saturating_mul(2));
 
@@ -241,10 +253,7 @@ fn emit_sweep(args: &[&str]) -> Result<Vec<u8>, CliError> {
         return Err(CliError::Usage(None));
     }
 
-    let est_bytes = stations
-        .saturating_mul(n)
-        .saturating_mul(84)
-        .saturating_add(256);
+    let est_bytes = mesh_capacity(stations.saturating_mul(n), 84).saturating_add(256);
     let mut emitter = VerifiedObjEmitter::with_capacity(est_bytes);
     let mut xy_bits = Vec::with_capacity(n.saturating_mul(2));
 

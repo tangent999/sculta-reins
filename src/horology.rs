@@ -110,10 +110,7 @@ fn turning(v: &[f64]) -> Result<Vec<u8>, HorologyError> {
         None
     };
 
-    let est_bytes = rows
-        .saturating_mul(n)
-        .saturating_mul(84)
-        .saturating_add(256);
+    let est_bytes = crate::mesh_capacity(rows.saturating_mul(n), 84).saturating_add(256);
     let mut emitter = VerifiedObjEmitter::with_capacity(est_bytes);
     let mut xy_bits = Vec::with_capacity(n.saturating_mul(2));
 
@@ -172,10 +169,7 @@ fn rose(v: &[f64]) -> Result<Vec<u8>, HorologyError> {
         angles_sc.push((a, s, c));
     }
 
-    let est_bytes = rows
-        .saturating_mul(n)
-        .saturating_mul(88)
-        .saturating_add(256);
+    let est_bytes = crate::mesh_capacity(rows.saturating_mul(n), 88).saturating_add(256);
     let mut emitter = VerifiedObjEmitter::with_capacity(est_bytes);
     let mut xy_bits = Vec::with_capacity(n.saturating_mul(2));
     let mut xyz_bits = Vec::with_capacity(n.saturating_mul(3));
@@ -347,10 +341,7 @@ fn rail(v: &[f64], spiral: bool) -> Result<Vec<u8>, HorologyError> {
     }
 
     let n_f = f64_from_usize(n).ok_or(HorologyError::InvalidArgs)?;
-    let est_bytes = rings
-        .saturating_mul(section)
-        .saturating_mul(84)
-        .saturating_add(512);
+    let est_bytes = crate::mesh_capacity(rings.saturating_mul(section), 84).saturating_add(512);
     let mut emitter = VerifiedObjEmitter::with_capacity(est_bytes);
 
     // Precompute unit corner directions `(side, s, c)` ONCE across the entire rail!
@@ -478,10 +469,7 @@ fn section_ring(v: &[f64]) -> Result<Vec<u8>, HorologyError> {
     }
 
     let circle = build_circle_table(n).ok_or(HorologyError::InvalidArgs)?;
-    let est_bytes = rows
-        .saturating_mul(n)
-        .saturating_mul(84)
-        .saturating_add(256);
+    let est_bytes = crate::mesh_capacity(rows.saturating_mul(n), 84).saturating_add(256);
     let mut emitter = VerifiedObjEmitter::with_capacity(est_bytes);
     let mut xy_bits = Vec::with_capacity(n.saturating_mul(2));
 

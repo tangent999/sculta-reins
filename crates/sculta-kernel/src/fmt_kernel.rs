@@ -172,7 +172,9 @@ pub(crate) fn format_u64_into_scratch(val: u64, tmp: &mut [u8; 20]) -> (start: u
         lemma_usize_digits_len_bound(val as nat);
     }
 
-    while n >= 100u64
+    // Emit four digits per iteration. The two base-100 lookups share
+    // the input, leaving a shorter serial chain for long significands.
+    while n >= 10_000u64
         invariant
             0 <= pos <= 20,
             spec_usize_digits(val as nat) =~= spec_usize_digits(n as nat) + tmp@.subrange(
@@ -183,6 +185,30 @@ pub(crate) fn format_u64_into_scratch(val: u64, tmp: &mut [u8; 20]) -> (start: u
             spec_usize_digits(n as nat).len() >= 1,
         decreases n,
     {
+        let mid = n / 100u64;
+        let q = n / 10_000u64;
+        proof {
+            lemma_digits_base100(n as nat);
+            lemma_digits_base100(mid as nat);
+            assert(mid / 100 == q);
+            assert(spec_usize_digits(n as nat).len() >= 5);
+            assert(pos >= 5);
+        }
+        let (a, b) = digits_200_pair(proved_u64_small_to_usize(mid % 100u64));
+        let (c, d) = digits_200_pair(proved_u64_small_to_usize(n % 100u64));
+        pos = proved_sub(pos, 4);
+        array_set_unchecked(tmp, pos, a);
+        array_set_unchecked(tmp, proved_add(pos, 1), b);
+        array_set_unchecked(tmp, proved_add(pos, 2), c);
+        array_set_unchecked(tmp, proved_add(pos, 3), d);
+        proof {
+            assert(tmp@.subrange(pos as int, 20) =~= seq![a, b] + seq![c, d]
+                + tmp@.subrange((pos + 4) as int, 20));
+        }
+        n = q;
+    }
+
+    if n >= 100u64 {
         let rem: u64 = n % 100u64;
         let q: u64 = n / 100u64;
         proof {
