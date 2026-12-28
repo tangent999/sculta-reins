@@ -172,7 +172,9 @@ pub(crate) fn format_u64_into_scratch(val: u64, tmp: &mut [u8; 20]) -> (start: u
         lemma_usize_digits_len_bound(val as nat);
     }
 
-    while n >= 100u64
+    // Emit four digits per iteration. The two base-100 lookups share
+    // the input, leaving a shorter serial chain for long significands.
+    while n >= 10_000u64
         invariant
             0 <= pos <= 20,
             spec_usize_digits(val as nat) =~= spec_usize_digits(n as nat) + tmp@.subrange(
@@ -183,6 +185,30 @@ pub(crate) fn format_u64_into_scratch(val: u64, tmp: &mut [u8; 20]) -> (start: u
             spec_usize_digits(n as nat).len() >= 1,
         decreases n,
     {
+        let mid = n / 100u64;
+        let q = n / 10_000u64;
+        proof {
+            lemma_digits_base100(n as nat);
+            lemma_digits_base100(mid as nat);
+            assert(mid / 100 == q);
+            assert(spec_usize_digits(n as nat).len() >= 5);
+            assert(pos >= 5);
+        }
+        let (a, b) = digits_200_pair(proved_u64_small_to_usize(mid % 100u64));
+        let (c, d) = digits_200_pair(proved_u64_small_to_usize(n % 100u64));
+        pos = proved_sub(pos, 4);
+        array_set_unchecked(tmp, pos, a);
+        array_set_unchecked(tmp, proved_add(pos, 1), b);
+        array_set_unchecked(tmp, proved_add(pos, 2), c);
+        array_set_unchecked(tmp, proved_add(pos, 3), d);
+        proof {
+            assert(tmp@.subrange(pos as int, 20) =~= seq![a, b] + seq![c, d]
+                + tmp@.subrange((pos + 4) as int, 20));
+        }
+        n = q;
+    }
+
+    if n >= 100u64 {
         let rem: u64 = n % 100u64;
         let q: u64 = n / 100u64;
         proof {
@@ -241,6 +267,48 @@ pub(crate) fn format_u64_into_scratch(val: u64, tmp: &mut [u8; 20]) -> (start: u
     pos
 }
 
+/// Emit a non-padded decimal prefix, then extend it two digits at a time.
+#[inline(always)]
+fn append_decimal_head(buf: &mut ProvedBuf<u8>, head: usize)
+    requires
+        head < 100,
+        old(buf)@.len() + 2 <= old(buf).spec_cap(),
+    ensures
+        final(buf)@ =~= old(buf)@ + spec_usize_digits(head as nat),
+        final(buf)@.len() <= old(buf)@.len() + 2,
+        final(buf).spec_cap() == old(buf).spec_cap(),
+{
+    if head < 10usize {
+        buf.push_unchecked(proved_usize_to_u8(proved_add(48usize, head)));
+    } else {
+        proof { lemma_digits_two(head as nat); }
+        let (hi, lo) = digits_200_pair(head);
+        buf.push2_unchecked(hi, lo);
+    }
+}
+
+#[inline(always)]
+fn append_decimal_tail(buf: &mut ProvedBuf<u8>, n: usize)
+    requires
+        n >= 100,
+        old(buf)@.len() + 2 <= old(buf).spec_cap(),
+    ensures
+        forall|prefix: Seq<u8>| old(buf)@ == #[trigger] (prefix + spec_usize_digits(n as nat / 100))
+            ==> final(buf)@ == prefix + spec_usize_digits(n as nat),
+        final(buf)@.len() == old(buf)@.len() + 2,
+        final(buf).spec_cap() == old(buf).spec_cap(),
+{
+    proof { lemma_digits_base100(n as nat); }
+    let (hi, lo) = digits_200_pair(n % 100usize);
+    buf.push2_unchecked(hi, lo);
+    proof {
+        assert forall|prefix: Seq<u8>| old(buf)@ == #[trigger] (prefix + spec_usize_digits(n as nat / 100))
+            implies buf@ == prefix + spec_usize_digits(n as nat) by {
+            assert(buf@ =~= prefix + spec_usize_digits(n as nat));
+        }
+    }
+}
+
 /// Appends decimal ASCII digits of `val: usize` directly into `ProvedBuf<u8>`
 /// with zero bounds checks and zero capacity checks.
 #[inline(always)]
@@ -252,6 +320,35 @@ pub(crate) fn append_usize_zero_check(buf: &mut ProvedBuf<u8>, val: usize)
         final(buf)@ =~= old(buf)@ + spec_usize_digits(val as nat),
         final(buf).spec_cap() == old(buf).spec_cap(),
 {
+    // Even the largest supported mesh (8,388,608 vertices) needs at most
+    // four digit pairs. Write those directly, retaining a full-width fallback.
+    if val < 100_000_000usize {
+        let ghost prefix = buf@;
+        if val >= 10_000usize {
+            let top = val / 10_000usize;
+            if top >= 100usize {
+                append_decimal_head(buf, top / 100usize);
+                append_decimal_tail(buf, top);
+            } else {
+                append_decimal_head(buf, top);
+            }
+            let mid = val / 100usize;
+            proof {
+                assert(mid / 100 == top);
+                assert(buf@ == prefix + spec_usize_digits(mid as nat / 100));
+            }
+            append_decimal_tail(buf, mid);
+        } else if val >= 100usize {
+            append_decimal_head(buf, val / 100usize);
+        } else {
+            append_decimal_head(buf, val);
+            return;
+        }
+        proof { assert(buf@ == prefix + spec_usize_digits(val as nat / 100)); }
+        append_decimal_tail(buf, val);
+        return;
+    }
+
     let mut tmp: [u8; 20] = [0u8; 20];
     let mut n: usize = val;
     let mut pos: usize = 20;

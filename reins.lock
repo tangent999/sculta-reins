@@ -5,6 +5,7 @@ version = 3
 [files]
 ".github/CODEOWNERS" = "sha256:fc1c0c9bfe907b59fd35fc1193d2863081fd1f041591971e37ebfbd85467bf13"
 ".reins.toml" = "sha256:dbb4afb5ea03c04799b8bfe02369804f7d109ad3b4eec1b530fc33090f252ffc"
+"Cargo.lock" = "sha256:9547b344aa0457d2ba35d0688c24225f2fce4fbf28a0f6240c928066ce48b0de"
 "Cargo.toml" = "sha256:be578fa2f6979860ed2ce122e2fd443818b50a0a135ee3e19829523ef64226b0"
 "clippy.toml" = "sha256:b95f8d18594e9931f5ca501963915e70e28cc5dedd92177e742a2e7cd9f572b7"
 "crates/reins-contracts-macros/Cargo.toml" = "sha256:acdc8336550cca29c1a4a90f7675ce704306122deb7fea99e870662db1428cf4"
@@ -18,14 +19,17 @@ version = 3
 "crates/reins-proved-ops/src/lib.rs" = "sha256:afaee61d25a2ff281d19c94fa4efcf1ce08ad4b71067e05214865135bc316683"
 "crates/sculta-kernel/Cargo.toml" = "sha256:2e89f53c11c37e92caf419700b2467ea023c5133ebecb3380c75abd41617006f"
 "crates/sculta-kernel/src/spec_mesh.rs" = "sha256:de8105eb52bbcef8b760bc03c69fe6ef2b902e0b8aaff70a5bb6fe35a1c232ee"
+"crates/sculta-kernel/tests/spec_decimal_indices.rs" = "sha256:3c0f94f986553db76a9348e07cd28a7f0d9445dc09294c849ca56d1898c42367"
 "crates/sculta-kernel/tests/spec_kernel_tests.rs" = "sha256:ee6da4a99cdc65e39ef4df3ff07808b9d3af6ce2afabc9e79864b4e95869fdec"
 "crates/sculta-parse/Cargo.toml" = "sha256:2778392a0150376a47619445feb4385c331b8fa39891f1b6cbfd29908e053e98"
 "crates/sculta-parse/src/spec_parse.rs" = "sha256:f8743e29f10f67e045f4b1784f54698b3c42b6784a3ef1127656637d9635ac65"
+"reins-acceptance.toml" = "sha256:ea05ea5f446a569796812caae1ec45307ba8ebb420a41c79520a156de50c677f"
 "src/spec_cli.rs" = "sha256:59bd6082afba93ef6cd798a9ad57f9788a644cdcff7e9a01e2eac7514c2bd46d"
 "tests/spec_cli_integration.rs" = "sha256:8711f654df548b91d076fe8c36ad42d716745369a656fe3f5fe9b996ab9c249b"
+"tests/spec_mesh_landmarks.rs" = "sha256:1d8aa19a854d04d06493bd72fbf58fb060078727b747940e5e8d7a2faeb73b0a"
 
 [tests]
-count = 17
+count = 20
 names = [
     "reins-contracts::attribute_contracts_pass_on_valid_inputs",
     "reins-contracts::ensures_catches_early_return_violation_in_debug",
@@ -34,6 +38,7 @@ names = [
     "reins-proved-ops::tests::proved_buf_uninit_operations_are_exact",
     "reins-proved-ops::tests::proved_ops_slice_array_vec_and_word_loads",
     "sculta-kernel::dragonbox_covers_zero_subnormal_shorter_regular_and_extreme_exponents",
+    "sculta-kernel::obj_indices_match_decimal_on_boundaries_and_interior_zeroes",
     "sculta-kernel::spin_plan_sweep_grid_and_rail_emitters_cover_all_branches",
     "sculta-kernel::usize_formatter_and_solid_batch_cover_all_paths",
     "sculta-parse::tests::convex_polygon_oracle_and_large_fast_path_agree",
@@ -44,6 +49,8 @@ names = [
     "sculta-reins::box_and_frustum_match_spec_corners_and_exact_obj_examples",
     "sculta-reins::dragonbox_kernel_matches_rust_display_across_edge_and_trig_values",
     "sculta-reins::kernel_verified_plan_and_emitter_reject_invalid_inputs_cleanly",
+    "sculta-reins::mesh_landmarks_and_connectivity",
+    "sculta-reins::reject_invalid_dimensions_profiles_and_path_order",
 ]
 
 [kani]
@@ -123,3 +130,38 @@ items = [
     "sculta-kernel::spec::spec_tri_line",
     "sculta-kernel::spec::spec_usize_digits",
 ]
+
+[contract_inputs]
+"sculta-kernel::exec::VerifiedObjEmitter::append_closed_grid_faces" = "ae7ad8c56df76ea3d72fbf6b2941aafa6f3a77906411cb9caa3b20da48a99eb7"
+"sculta-kernel::exec::VerifiedObjEmitter::append_group" = "daeba87932417d9e3f6598d0a5084eae687f79a23aa4c613da5b2043bf97fa70"
+"sculta-kernel::exec::VerifiedObjEmitter::append_pole_vertex" = "e7e4c30fee1f458930b7dccb534342d43a571687d69b80331f406c8bcfb58ef6"
+"sculta-kernel::exec::VerifiedObjEmitter::append_rail_faces" = "a042913bc3e860241739ce68b2265ae7bbb9758f0a55c19a2501eef25b11f773"
+"sculta-kernel::exec::VerifiedObjEmitter::append_ring_vertices_cached_z" = "820aaad3b9aff614703fcdaff98026a4f13a78d8ffad510321f175ad1ef55ebc"
+"sculta-kernel::exec::VerifiedObjEmitter::append_sweep_faces" = "6726731b49f6644f20371bc096f93a0d17084d25bffb8aaea88658f735ef6505"
+"sculta-kernel::exec::VerifiedObjEmitter::append_xyz_vertices" = "2d55c8ead59c45afb3ea3e4243ad775e1691ade9085b4253e787252f832de186"
+"sculta-kernel::exec::VerifiedObjEmitter::as_slice" = "f30c0c29346cbe214829fd06c6e3edb7537295e721fa1ebceb41870dafb109f5"
+"sculta-kernel::exec::VerifiedObjEmitter::into_vec" = "361d0d2d3c4fc8f7c88197ea9b277e129b1ef251aaa40d4bb122d249c0ce24c2"
+"sculta-kernel::exec::VerifiedObjEmitter::is_empty" = "ff6733433a263e29fd8d1ac976118d2f6f9dbcfcb7105b7cae9fd41ff12d5957"
+"sculta-kernel::exec::VerifiedObjEmitter::len" = "5d388d9271c61334f0ae5eefb07f99b0c995c43707ca9cf7a223edcfb6ef8d0a"
+"sculta-kernel::exec::VerifiedObjEmitter::with_capacity" = "0caa0b687fd7fdbc92d1be796564117023a839189e31ed1b31a9e5a4e29bac17"
+"sculta-kernel::exec::VerifiedSpinPlan::emit_all_faces" = "b83f1b5f5f7e6add25cedd44d2765b371c69989aa5cd3859e20cb8d702669fda"
+"sculta-kernel::exec::VerifiedSpinPlan::new" = "1fde11501b23f7af2e075b904178faaca6c7ff7d4c1faa86266abc87761044bf"
+"sculta-kernel::exec::VerifiedSpinPlan::ring_count" = "c4239a249758a53619dd155baba33dea2af0fe15e55796e7288d3ad4a707debe"
+"sculta-kernel::exec::VerifiedSpinPlan::total_vertices" = "b34c9a57e9089848bf5ef9b6cfce5dbdb05f0b33275abc4d784aa7f127745e24"
+"sculta-kernel::exec::emit_box_batch_zero_check" = "5129c872b3eadc00578044433c0a555ece222b20290cebbbce3d57428d5c50cc"
+"sculta-kernel::exec::emit_solid_obj_zero_check" = "e4536fd30fc26da303e0c21f9516397289cebb2e2249a0059ee0c585f84e495e"
+"sculta-kernel::exec::format_f64_bits_obj" = "c351a48b20bab1b2e8b47bb2d5b9bbadfce0c36d4c4793fae94545568a28d72d"
+"sculta-kernel::exec::format_usize_obj" = "c4c9b45bab04e251567508ecedc963559d5fcfd85a891bd1a1e6ef014ee1be97"
+"sculta-parse::proof_for_contract::check_vertex_budget::verify_check_vertex_budget" = "9edcad6dd7e3cfff57f6e074c7fc666298e407a0f77b969bc312cca70039794e"
+"sculta-parse::proof_for_contract::checked_sweep_top_index::verify_checked_sweep_top_index" = "b35079161744733662538e691154c11358deab84e8bc556085509baf7dbd9225"
+"sculta-parse::proof_for_contract::clamp_segment_count::verify_clamp_segment_count" = "f7f4b90b8b143f2008e08d2203017e8b3f4612f8c4db26b44697dafe8b79203d"
+"sculta-parse::proof_for_contract::validate_cone_radii::verify_validate_cone_radii" = "2fdc0e88c5a185d4ab5cb980c9f8954b43056104577bb8eed303023a2c800db7"
+"sculta-parse::proof_for_contract::validate_convex_polygon::verify_validate_convex_polygon" = "cf436e3b34befb9922c7a6f899c25c8ef53df879e0710e1278822d0d1645c973"
+"sculta-parse::proof_for_contract::validate_horology_dents::verify_validate_horology_dents" = "b56d28a51cb0a4f78e1440c6bf8f8ec999828fe2803568114c46374105beb144"
+"sculta-parse::proof_for_contract::validate_horology_grid_budget::verify_validate_horology_grid_budget" = "5977f911d717969cc4ee3a97be010e3f38dff9869e3ab65002acb750faada8b1"
+"sculta-parse::proof_for_contract::validate_horology_size::verify_validate_horology_size" = "a9637905e7011d19c76c5e56a25c4affe2bec163299819c369624379dbe7ea01"
+"sculta-parse::proof_for_contract::validate_pipe_dims::verify_validate_pipe_dims" = "e95a4343f93e68752e4126b16de107636d347a64203151f915a862a3ed16af6f"
+"sculta-parse::proof_for_contract::validate_positive_dim::verify_validate_positive_dim" = "9bcfd721931f9b01e7dd61b6420cd99c7bbd89ead9bb887d3e81a054f34d8f72"
+"sculta-parse::proof_for_contract::validate_sweep_counts::verify_validate_sweep_counts" = "eec4f649fbf407834ebac1246dbc7ec624ee33c0ab027058741681d0265ff3ac"
+"sculta-parse::proof_for_contract::validate_sweep_offsets::verify_validate_sweep_offsets" = "b83e38b454ab248129473478e52062480531ea76efe4821d7a9d8c1e9b7e3cf7"
+"sculta-parse::proof_for_contract::validate_torus_dims::verify_validate_torus_dims" = "26121d13de5255c869a2cdf09f0ecdd57139c7bbc7f356b465a4ef6fa6ea3808"
